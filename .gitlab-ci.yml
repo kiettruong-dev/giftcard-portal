@@ -1,0 +1,60 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  PNPM_HOME: "$CI_PROJECT_DIR/.pnpm-store"
+  NODE_ENV: "production"
+  BUILD_DIR: "dist"
+  AWS_DEFAULT_REGION: "ap-southeast-1"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .pnpm-store
+    - node_modules/
+
+build:
+  stage: build
+  image: node:20-alpine
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@latest --activate
+    - pnpm config set store-dir .pnpm-store
+  script:
+    - echo "📂 Current directory $(pwd)"
+    - ls -la
+    - echo "📦 Installing dependencies..."
+    - pnpm install --frozen-lockfile || (echo "⚠️ Lockfile not found, using normal install" && pnpm install)
+    - echo "🏗️ Building Vite app..."
+    - pnpm run build
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+
+deploy:
+  stage: deploy
+  image: node:20-bullseye
+  before_script:
+    - apt-get update && apt-get install -y awscli
+  dependencies:
+    - build
+  script:
+    - test -n "$AWS_S3_BUCKET_NAME" || (echo "❌ Missing AWS_S3_BUCKET_NAME"; exit 1)
+    - echo "🚀 Deploying build to S3 bucket $AWS_S3_BUCKET_NAME..."
+    - aws --version
+    - aws s3 sync dist/ s3://$AWS_S3_BUCKET_NAME --delete
+    - |
+      if [ -n "$AWS_CLOUDFRONT_DISTRIBUTION_ID" ]; then
+        echo "🧹 Creating CloudFront invalidation..."
+        aws cloudfront create-invalidation --distribution-id "$AWS_CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
+      else
+        echo "⚠️ Skipping CloudFront invalidation (no distribution ID set)."
+      fi
+  environment:
+    name: develop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'

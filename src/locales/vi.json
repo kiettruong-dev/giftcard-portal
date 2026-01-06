@@ -1,0 +1,11 @@
+{
+    "Invalid credentials": "Thông tin xác thực không hợp lệ",
+    "You can request an OTP in": "Bạn có thể yêu cầu gửi OTP sau {{seconds}} giây",
+    "Invalid OTP": "Mã xác nhận không đúng!",
+    "oldPassword is not strong enough": "Mật khẩu cũ không đủ mạnh",
+    "Invalid old password": "Mật khẩu cũ không đúng",
+    "Insufficient balance": "Không đủ số dư",
+    "Page not found": "Không tìm thấy trang",
+    "The page you are looking for does not exist or has been moved.": "Trang bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển.",
+    "Go Home": "Về Trang chủ"
+}

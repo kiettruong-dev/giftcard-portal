@@ -1,0 +1,46 @@
+{
+  "ts-node": {
+    "esm": true
+  },
+  "compilerOptions": {
+    "target": "ES6",
+    "baseUrl": ".",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "noImplicitAny": false,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@assets": ["src/assets"],
+      "@components": ["src/components"],
+      "@contants": ["src/contants"],
+      "@context": ["src/context"],
+      "@enums": ["src/enums"],
+      "@hooks": ["src/hooks"],
+      "@layout": ["src/layout"],
+      "@locales": ["src/locales"],
+      "@screens/*": ["src/screens/*"],
+      "@services": ["src/services"],
+      "@theme": ["src/theme"],
+      "@utils": ["src/utils"],
+      "@router": ["src/router"],
+      "@abi": ["src/abi"],
+      "@types": ["src/types"]
+    },
+  }
+}
