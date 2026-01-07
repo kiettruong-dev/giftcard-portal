@@ -1,5 +1,5 @@
 // outsource
-import { Form, Input, InputNumber, Row, Col } from "antd";
+import { Form, Input, InputNumber, Row, Col, Switch } from "antd";
 // components]
 import { Logo } from "@components";
 import { formatterInputNumber, parserInputNumber } from "@utils";
@@ -37,7 +37,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Tên Network'
-                    name='networkName'
+                    name='chainName'
                     rules={[
                         {
                             required: true,
@@ -83,7 +83,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Block bắt đầu quét'
-                    name='startScanerBlock'
+                    name='startBlock'
                     rules={[
                         {
                             required: true,
@@ -108,7 +108,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Mức phí gas tối thiểu'
-                    name='minGasFee'
+                    name='nativeBalanceThreshold'
                     rules={[
                         {
                             required: true,
@@ -135,7 +135,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Block Explorer'
-                    name='blockExplorer'
+                    name='explorerUrl'
                     rules={[
                         {
                             required: true,
@@ -148,6 +148,15 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
                         size='large'
                         className='w-full'
                     />
+                </Form.Item>
+            </Col>
+            <Col xl={12} lg={12} md={12} xs={24}>
+                <Form.Item
+                    label='Testnet'
+                    name='isTestnet'
+                    initialValue={false}
+                >
+                    <Switch size="default" />
                 </Form.Item>
             </Col>
             <Col span={24}>
@@ -194,7 +203,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             <Col span={24}>
                 <Form.Item
                     label='Địa chỉ contract e-voucher'
-                    name='evoucherContraact'
+                    name='paymentContractAddress'
                     rules={[
                         {
                             required: true,

@@ -22,7 +22,7 @@ const TokenScreen = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Layout.Content>
-            <Row className='mt-16 custom-container-page' gutter={[0, 10]}>
+            <Row className='custom-container-page' gutter={[0, 10]}>
                 <Flex
                     justify='space-between'
                     align='center'

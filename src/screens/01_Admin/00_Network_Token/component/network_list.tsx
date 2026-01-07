@@ -14,9 +14,23 @@ const { Text } = Typography;
 const NetworkList = () => {
     // -------------------------- VAR ---------------------------
     const dataTable = [{ id: 1}]
-    const { handleChangeDialog } = useNetworkToken()
+    const { handleChangeDialog, queryNetworkTokenFilter, useNetworklist, handleChangeFilter } = useNetworkToken()
+    const { data: filter } = queryNetworkTokenFilter
+    const paramsFilter = {
+        ...filter,
+        search: filter?.search?.length ? filter?.search : null
+    }
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
+    const { data: networks, isLoading } = useNetworklist(paramsFilter)
+
+    const handleChangePagination = (current: number | undefined) => {
+        const data = {
+            ...filter,
+            page: current ? current : 1,
+        };
+        handleChangeFilter(data);
+    };
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     const columns = [
@@ -71,12 +85,12 @@ const NetworkList = () => {
             className='w-full'
             scroll={{ x: "max-content" }}
             columns={columns}
-            loading={false}
+            loading={isLoading}
             rowKey={(record) => record?.id}
             pagination={{
-                total: 100,
-                pageSize: 30,
-                current: 1,
+                total: networks?.paginate?.total,
+                pageSize: networks?.paginate?.pageSize,
+                current: networks?.paginate?.page,
                 showSizeChanger: false,
                 showQuickJumper: false,
                 showTotal: (total) => {
@@ -85,6 +99,7 @@ const NetworkList = () => {
                     );
                 },
             }}
+            onChange={({ current }) => handleChangePagination(current)}
         />
     );
 };

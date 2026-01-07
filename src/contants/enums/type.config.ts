@@ -6,5 +6,17 @@ export const ACCOUNT_TYPE = {
     STAFF_SYSTEM: 'STAFF_SYSTEM',
     STAFF_MERCHANT: 'STAFF_MERCHANT',
 } as const
+
+export const ACCOUNT_STATUS = {
+    ACTIVE: "ACTIVE",
+    INACTIVE: "INACTIVE"
+}
+
+export interface CommonFilterType {
+    page: number,
+    pageSize: number,
+    search?: string | null
+}
 export type AccountType = keyof typeof ACCOUNT_TYPE
+export type AccountStatusType = keyof typeof ACCOUNT_STATUS
 

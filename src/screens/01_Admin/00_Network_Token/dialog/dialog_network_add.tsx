@@ -9,7 +9,7 @@ import {
     Typography
 } from "antd";
 import { IoCloseCircleOutline } from "react-icons/io5";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 // components
 import NetworkForm from "./component/network_form";
 // hooks
@@ -23,7 +23,7 @@ const { Title } = Typography;
 
 const DialogNetworkAdd = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialog, handleChangeDialog } = useNetworkToken();
+    const { queryNetworkTokenDialog, handleChangeDialog, mutationNetworkAdd } = useNetworkToken();
     const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
@@ -37,12 +37,31 @@ const DialogNetworkAdd = () => {
     const handSubmit = () => {
         form.validateFields()
             .then((response) => {
-                console.log(response)
+                const formData = new FormData();
+                formData.append("chainName", response?.chainName );
+                formData.append("chainId", response?.chainId );
+                formData.append("rpc", response?.rpc );
+                formData.append("rpcScan", response?.rpcScan );
+                formData.append("logo", response?.logo?.originFileObj);
+                formData.append("explorerUrl", response?.explorerUrl );
+                formData.append("paymentContractAddress", response?.paymentContractAddress );
+                formData.append("startBlock", response?.startBlock );
+                formData.append("nativeBalanceThreshold", response?.nativeBalanceThreshold );
+                formData.append("symbol", response?.symbol );
+                formData.append("isTestnet", response?.isTestnet );
+                mutationNetworkAdd.mutate(formData)
             })
             .catch((error) => console.log("Can not create new network", error));
     };
+    
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
+    useEffect(() => {
+        if( !mutationNetworkAdd.isPending && mutationNetworkAdd.isSuccess) {
+            handleClose()
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    },[mutationNetworkAdd.isPending, mutationNetworkAdd.isSuccess])
     // -------------------------- MAIN --------------------------
     return (
         <Modal
@@ -73,6 +92,7 @@ const DialogNetworkAdd = () => {
                             className='w-full'
                             onClick={handleClose}
                             size="small"
+                            disabled={mutationNetworkAdd.isPending}
                         >
                             Đóng
                         </Button>
@@ -89,6 +109,8 @@ const DialogNetworkAdd = () => {
                                 type='primary'
                                 className='w-full'
                                 size="small"
+                                disabled={mutationNetworkAdd.isPending}
+                                loading={mutationNetworkAdd.isPending}
                             >
                                 Thêm mới
                             </Button>

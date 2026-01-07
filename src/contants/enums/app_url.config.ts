@@ -3,7 +3,11 @@ export enum APP_URL {
     HOME = "/",
     NOT_FOUND = "/not-found",
     LOGIN = "/login",
+    PROFILE = "/profile",
     // NETWORK & TOKEN
     MANAGER_NETWORK = "/admin/manager-network",
-    MANAGER_TOKEN = "/admin/manager-token"
+    MANAGER_TOKEN = "/admin/manager-token",
+    // BALANCE
+    BALANCE_ONCHAIN = "/admin/balance/onchain",
+    BALANCE_BANK = "/admin/balance/bank"
 }

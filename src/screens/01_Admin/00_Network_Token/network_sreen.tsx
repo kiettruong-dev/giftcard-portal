@@ -4,6 +4,7 @@ import { Button, Col, Flex, Layout, Row, Typography } from "antd";
 import DialogNetworkAdd from "./dialog/dialog_network_add";
 import NetworkList from "./component/network_list";
 import DialogNetworkEdit from "./dialog/dialog_network_edit";
+import NetworkTokenFilter from "./component/network_token_filter";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -22,7 +23,7 @@ const NetworkScreen = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Layout.Content>
-            <Row className='mt-16 custom-container-page' gutter={[0, 10]}>
+            <Row className='custom-container-page' gutter={[0, 10]}>
                 <Flex
                     justify='space-between'
                     align='center'
@@ -41,6 +42,9 @@ const NetworkScreen = () => {
                         Thêm Network
                     </Button>
                 </Flex>
+                <Col span={24}>
+                    <NetworkTokenFilter />
+                </Col>
                 <Col span={24}>
                     <NetworkList />
                 </Col>

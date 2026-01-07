@@ -1,4 +1,4 @@
-import { type AccountType } from "@contants"
+import { type AccountStatusType, type AccountType } from "@contants"
 
 export interface UserInfoType {
     id: string | null,
@@ -7,23 +7,17 @@ export interface UserInfoType {
 }
 
 export interface UserProfile {
-    id: string,
-    createdAt: string,
-    updatedAt: string
-    code: string
-    fullName: string
-    email: string
-    phone: string,
-    type: AccountType
-    status: any
-    merchant: {
-            id: string
-            logoUrl: string,
-            webhookUrl: string,
-            whitelistIps: string[]
-    },
-    systemEmployee: any,
-    merchantEmployee: any
+    _id: string;
+    createdAt: string;
+    email: string;
+    fullName: string;
+    lastLoginAt: string;
+    logoUrl: string;
+    role: AccountType;
+    status: AccountStatusType;
+    updatedAt: string;
+    username: string;
+    [property: string]: any;
 }
 
 

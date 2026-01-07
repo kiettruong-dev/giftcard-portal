@@ -7,6 +7,10 @@ import NotFoundScreen from "@screens/00_Common/02_Not_Found/not_found_screen";
 import PrivateRoute from "./component/router_private";
 import NetworkScreen from "@screens/01_Admin/00_Network_Token/network_sreen";
 import TokenScreen from "@screens/01_Admin/00_Network_Token/token_sreen";
+import BalanceBankScreen from "@screens/01_Admin/01_Balance/balance_bank_screen"
+import BalanceOnChainScreen from "@screens/01_Admin/01_Balance/balance_onchain_screen"
+import ProfileScreen from "@screens/00_Common/04_Profile/profile_screen"
+
 // hooks
 // function
 // constants
@@ -18,18 +22,18 @@ export const routerPrivate = createBrowserRouter([
         element: <LayoutRoot />,
         children: [
             {
-                path: APP_URL.HOME,
-                index: true,
+                path: APP_URL.PROFILE,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        Hello word
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <ProfileScreen />
                     </PrivateRoute>
                 ),
             },
             {
                 path: APP_URL.MANAGER_NETWORK,
+                index: true,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                         <NetworkScreen />
                     </PrivateRoute>
                 ),
@@ -37,13 +41,29 @@ export const routerPrivate = createBrowserRouter([
             {
                 path: APP_URL.MANAGER_TOKEN,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                         <TokenScreen />
                     </PrivateRoute>
                 ),
             },
+            {
+                path: APP_URL.BALANCE_BANK,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <BalanceBankScreen />
+                    </PrivateRoute>
+                ),
+            },
+            {
+                path: APP_URL.BALANCE_ONCHAIN,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <BalanceOnChainScreen />
+                    </PrivateRoute>
+                ),
+            },
         ],
-        errorElement: <ErrorScreen />, 
+        errorElement: <ErrorScreen />,
     }, 
     {
         path: "*",

@@ -8,9 +8,10 @@ import { useGolbal } from "@hooks";
 // utils
 // contexts
 // constants
-import { ACCOUNT_TYPE, items } from "@contants";
+import { items } from "@contants";
 import { type SubMenuItem } from "@types";
 // styles
+import { useGetToken } from "@utils";
 import { CsMenu } from "../../styled";
 
 const LayoutSiderMenu = ({ isMobile }: { isMobile?: boolean }) => {
@@ -20,13 +21,12 @@ const LayoutSiderMenu = ({ isMobile }: { isMobile?: boolean }) => {
     const { queryHighLight, queryOpenMenu } = useGolbal();
     const { data: highLight } = queryHighLight;
     const { data: isCollapsed } = queryOpenMenu;
-    // const { role } = useGetToken();
-    const role = JSON.stringify([ACCOUNT_TYPE.ADMIN])
+    const { type } = useGetToken();
     // -------------------------- HOOKS -------------------------
     // -------------------------- MENU --------------------------
     const menuItems = items(t);
     const filterMenu = menuItems.filter((menu) => {
-        return menu.role.some((r) => JSON.parse(role).includes(r));
+        return menu.role.some((r) => JSON.parse(JSON.stringify(type)).includes(r));
     });
     // -------------------------- FUNCTIONS ---------------------
     const handleClick = (url: string | undefined) => {
