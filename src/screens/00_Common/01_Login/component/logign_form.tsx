@@ -92,6 +92,7 @@ const LoginForm = () => {
     useEffect(() => {
         if (!mutationLogin.isPending && mutationLogin.isSuccess) {
             setIsOtp(true);
+            setTrigger(Date.now())
             const requestId = mutationLogin?.data?.requestId;
             setAuthData({
                 ...authData,
@@ -152,7 +153,10 @@ const LoginForm = () => {
                             <Button
                                 size='small'
                                 icon={<GoArrowLeft size={18} />}
-                                onClick={() => setIsOtp(false)}
+                                onClick={() => {
+                                    setIsOtp(false);
+                                    form.resetFields(["otp"])
+                                }}
                             >
                                 Quay lại
                             </Button>

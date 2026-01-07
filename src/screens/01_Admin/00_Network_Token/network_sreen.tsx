@@ -2,6 +2,8 @@
 import { Button, Col, Flex, Layout, Row, Typography } from "antd";
 // components
 import DialogNetworkAdd from "./dialog/dialog_network_add";
+import NetworkList from "./component/network_list";
+import DialogNetworkEdit from "./dialog/dialog_network_edit";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -12,7 +14,7 @@ const { Title } = Typography;
 
 const NetworkScreen = () => {
     // -------------------------- VAR ---------------------------
-    const { handleChangeDialogAdd } = useNetworkToken()
+    const { handleChangeDialog } = useNetworkToken()
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
@@ -34,16 +36,17 @@ const NetworkScreen = () => {
                     <Button
                         type='primary'
                         size='small'
-                        onClick={() => handleChangeDialogAdd("NETWORK")}
+                        onClick={() => handleChangeDialog({ type: "NETWORK", action: "ADD"})}
                     >
                         Thêm Network
                     </Button>
                 </Flex>
                 <Col span={24}>
-                    1
+                    <NetworkList />
                 </Col>
             </Row>
             <DialogNetworkAdd />
+            <DialogNetworkEdit />
         </Layout.Content>
     );
 };

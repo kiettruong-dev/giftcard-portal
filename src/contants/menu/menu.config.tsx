@@ -10,7 +10,7 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         key: "1",
         label: t("Network & Token"),
         icon: <MdOutlineToken size={22} />,
-        role: [ACCOUNT_TYPE.ADMIN],
+        role: [ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT],
         activeKey: ["1"],
         children: [
             {
@@ -18,14 +18,14 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
                 activeKey: ["10.1"],
                 label: t("Quản lý Network"),
                 icon: <BiNetworkChart size={22} />,
-                role: [ACCOUNT_TYPE.ADMIN],
+                role: [ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT],
             },
             {
                 url: APP_URL.MANAGER_TOKEN,
                 activeKey: ["10.2"],
                 label: t("Quản lý Token"),
                 icon: <SiBasicattentiontoken size={22} />,
-                role: [ACCOUNT_TYPE.ADMIN],
+                role: [ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT],
             },
         ],
     },

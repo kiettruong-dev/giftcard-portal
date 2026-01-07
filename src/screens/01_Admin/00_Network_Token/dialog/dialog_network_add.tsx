@@ -9,8 +9,9 @@ import {
     Typography
 } from "antd";
 import { IoCloseCircleOutline } from "react-icons/io5";
+import { useState } from "react";
 // components
-import NetworkAdd from "./component/network_add";
+import NetworkForm from "./component/network_form";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -22,14 +23,16 @@ const { Title } = Typography;
 
 const DialogNetworkAdd = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialogAdd, handleChangeDialogAdd } = useNetworkToken();
-    const { data } = queryNetworkTokenDialogAdd;
+    const { queryNetworkTokenDialog, handleChangeDialog } = useNetworkToken();
+    const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
+    const [ trigger, setTrigger] = useState(0)
     // -------------------------- FUNCTION ----------------------
     const handleClose = () => {
-        handleChangeDialogAdd(null);
+        handleChangeDialog(null);
         form.resetFields();
+        setTrigger(Date.now())
     };
     const handSubmit = () => {
         form.validateFields()
@@ -43,7 +46,7 @@ const DialogNetworkAdd = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Modal
-            open={Boolean(data)}
+            open={data?.type === "NETWORK" && data?.action === "ADD"}
             title={
                 <Title level={2} className='m-0 text-primary'>
                     Thêm Network
@@ -62,7 +65,7 @@ const DialogNetworkAdd = () => {
             >
                 <Row gutter={[24, 0]}>
                     <Col span={24}>
-                        <NetworkAdd />
+                        <NetworkForm trigger={trigger} />
                     </Col>
                     <Col span={12}>
                         <Button

@@ -10,6 +10,7 @@ import {
 } from "antd";
 import { IoCloseCircleOutline } from "react-icons/io5";
 // components
+import TokenForm from "./component/token_form";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -21,13 +22,13 @@ const { Title } = Typography;
 
 const DialogTokenAdd = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialogAdd, handleChangeDialogAdd } = useNetworkToken();
-    const { data } = queryNetworkTokenDialogAdd;
+    const { queryNetworkTokenDialog, handleChangeDialog } = useNetworkToken();
+    const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     const handleClose = () => {
-        handleChangeDialogAdd(null);
+        handleChangeDialog(null);
         form.resetFields();
     };
     const handSubmit = () => {
@@ -42,7 +43,7 @@ const DialogTokenAdd = () => {
     // -------------------------- MAIN --------------------------
     return (
         <Modal
-            open={Boolean(data) && data === "TOKEN"}
+            open={data?.type === "TOKEN" && data?.action === "ADD"}
             title={
                 <Title level={2} className='m-0 text-primary'>
                     Thêm Token
@@ -60,6 +61,9 @@ const DialogTokenAdd = () => {
                 id={FORM.TOKEN_ADD}
             >
                 <Row gutter={[24, 0]}>
+                    <Col span={24}>
+                        <TokenForm />
+                    </Col>
                     <Col span={12}>
                         <Button
                             danger

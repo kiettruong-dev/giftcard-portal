@@ -1,12 +1,13 @@
 // node_modules
 import { Avatar, Badge, Divider, Flex, Grid, Popover, Typography } from "antd";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BsList } from "react-icons/bs";
 import { CiLogout } from "react-icons/ci";
 import { FaRegBell } from "react-icons/fa";
 import { GrDocumentUser } from "react-icons/gr";
 import { RiLockPasswordLine } from "react-icons/ri";
+import { useLocation } from "react-router-dom";
 // components
 // hooks
 // function
@@ -23,13 +24,23 @@ const { Text } = Typography;
 const LayoutHeader = ({ width }: { width: number }) => {
     // -------------------------- VAR ---------------------------
     const screens = useBreakpoint();
-    const { queryOpenMenu, queryHighLight, handleOpenMenu } = useGolbal();
+    const { queryOpenMenu, handleOpenMenu, handleHighLight } = useGolbal();
     const { data: isCollapsed } = queryOpenMenu;
-    const { data: hightLight } = queryHighLight;
     const { t } = useTranslation();
+    const { pathname } = useLocation();
     // -------------------------- STATE -------------------------
     const [isScrolled, setIsScrolled] = useState(false);
-    const findItem = items(t)?.find((item) => hightLight?.includes(item?.key));
+    const findItem = useMemo(() => {
+        const findMenu = items(t)?.find((item) => {
+            if (item?.children) {
+                return item?.children?.find((children) =>
+                    pathname?.includes(children?.url as string)
+                );
+            }
+            return pathname?.includes(item?.url as string);
+        });
+        return findMenu;
+    }, [t, pathname]);
     // -------------------------- QUERY -------------------------
     // -------------------------- FUNCTION ----------------------
     const handleScroll = () => {
@@ -44,6 +55,23 @@ const LayoutHeader = ({ width }: { width: number }) => {
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    useLayoutEffect(() => {
+        items(t)?.forEach(( item ) => {
+            if( item?.children ) {
+                item?.children?.forEach(( sub) => {
+                    if( pathname?.includes(sub?.url as string) ) {
+                        handleHighLight(sub?.activeKey ?? []);
+                    }  
+                })
+            } else {
+                if( pathname?.includes(item?.url as string) ) {
+                    handleHighLight(item?.activeKey ?? []);
+                }
+            }
+        })
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [pathname]);
     // -------------------------- RENDER ------------------------
     const contentForSubmenu = (
         <ContainerContent vertical gap={20} style={{ width: "240px" }}>

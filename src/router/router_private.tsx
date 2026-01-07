@@ -21,7 +21,7 @@ export const routerPrivate = createBrowserRouter([
                 path: APP_URL.HOME,
                 index: true,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN]}>
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
                         Hello word
                     </PrivateRoute>
                 ),
@@ -29,7 +29,7 @@ export const routerPrivate = createBrowserRouter([
             {
                 path: APP_URL.MANAGER_NETWORK,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN]}>
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
                         <NetworkScreen />
                     </PrivateRoute>
                 ),
@@ -37,7 +37,7 @@ export const routerPrivate = createBrowserRouter([
             {
                 path: APP_URL.MANAGER_TOKEN,
                 element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN]}>
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN, ACCOUNT_TYPE.ADMIN_ROOT]}>
                         <TokenScreen />
                     </PrivateRoute>
                 ),

@@ -1,4 +1,4 @@
-import { ACCESS_KEY, ACCOUNT_TYPE_KEY, PROCESSING_SECRET, ROLE_KEY, SECRET } from "@contants"
+import { ACCESS_KEY, ACCOUNT_TYPE_KEY, PROCESSING_SECRET, SECRET } from "@contants"
 import { cryptoString } from "@utils"
 import CryptoJS from "crypto-js"
 import Cookies from "js-cookie"
@@ -55,19 +55,16 @@ export const useCookie = () => {
 
 export const useGetToken = () => {
     const decryptAccessToken = Cookies.get(ACCESS_KEY) || "";
-    const decryptRole = Cookies.get(ROLE_KEY) || "";
     const decryptType = Cookies.get(ACCOUNT_TYPE_KEY) || "";
     const strAccess = cryptoString(decryptAccessToken, PROCESSING_SECRET)
-    const strRole = cryptoString(decryptRole, PROCESSING_SECRET)
     const strAccount = cryptoString(decryptType, PROCESSING_SECRET)
     try {
         const inputObjectAccess = decryptString(strAccess)
-        const inputObjectRole = decryptString(strRole)
         const inputObjectType = decryptString(strAccount)
-        return { accessToken: inputObjectAccess, role: inputObjectRole?.toUpperCase(), type: inputObjectType?.toUpperCase() };
+        return { accessToken: inputObjectAccess, type: inputObjectType };
     } catch (error) {
         console.log(error)
-        return { accessToken: null, role: null, type: null };
+        return { accessToken: null, type: null };
     }
     
 };

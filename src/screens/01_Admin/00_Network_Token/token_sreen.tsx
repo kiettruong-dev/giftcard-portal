@@ -2,6 +2,8 @@
 import { Button, Col, Flex, Layout, Row, Typography } from "antd";
 // components
 import DialogTokenAdd from "./dialog/dialog_token_add";
+import TokenList from "./component/token_list";
+import DialogTokenEdit from "./dialog/dialog_token_edit";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -12,7 +14,7 @@ const { Title } = Typography;
 
 const TokenScreen = () => {
     // -------------------------- VAR ---------------------------
-    const { handleChangeDialogAdd } = useNetworkToken()
+    const { handleChangeDialog } = useNetworkToken()
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
@@ -34,16 +36,17 @@ const TokenScreen = () => {
                     <Button
                         type='primary'
                         size='small'
-                        onClick={() => handleChangeDialogAdd("TOKEN")}
+                        onClick={() => handleChangeDialog({ type: "TOKEN", action: "ADD"})}
                     >
                         Thêm Token
                     </Button>
                 </Flex>
                 <Col span={24}>
-                    1
+                    <TokenList />
                 </Col>
             </Row>
             <DialogTokenAdd />
+            <DialogTokenEdit />
         </Layout.Content>
     );
 };

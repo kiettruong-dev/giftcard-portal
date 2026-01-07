@@ -11,23 +11,23 @@ export const useNetworkToken = () => {
     const queryClient = useQueryClient();
     // -------------------------- STATE -------------------------
     // -------------------------- INIT --------------------------
-    const queryNetworkTokenDialogAdd = useQuery({
-        queryKey: [QUERY_KEY.NETWORK_TOKEN_DIALOG_ADD],
+    const queryNetworkTokenDialog = useQuery({
+        queryKey: [QUERY_KEY.NETWORK_TOKEN_DIALOG],
         queryFn: () => Promise.resolve(null),
-        initialData: (): "NETWORK" | "TOKEN" | null=> null,
+        initialData: (): { type: "NETWORK" | "TOKEN", action: "ADD" | "EDIT", data?: any} | null=> null,
         enabled: false,
     });
     // -------------------------- SET --------------------------- 
-    const handleChangeDialogAdd = (data: "NETWORK" | "TOKEN" | null) => {
+    const handleChangeDialog = (data: { type: "NETWORK" | "TOKEN", action: "ADD" | "EDIT", data?: any} | null ) => {
         queryClient.setQueryData(
-            [QUERY_KEY.NETWORK_TOKEN_DIALOG_ADD],
+            [QUERY_KEY.NETWORK_TOKEN_DIALOG],
             data
         );
     };
     // -------------------------- HOOK --------------------------
     // -------------------------- MAIN --------------------------
     return {
-        queryNetworkTokenDialogAdd,
-        handleChangeDialogAdd
+        queryNetworkTokenDialog,
+        handleChangeDialog
     };
 };

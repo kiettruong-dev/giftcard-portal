@@ -1,7 +1,7 @@
 {
-    "Invalid credentials": "Thông tin xác thực không hợp lệ",
+    "Invalid login or password": "Thông tin đăng nhập không hợp lệ",
     "You can request an OTP in": "Bạn có thể yêu cầu gửi OTP sau {{seconds}} giây",
-    "Invalid OTP": "Mã xác nhận không đúng!",
+    "Invalid or expired OTP": "Mã xác nhận hết hạn hoặc không đúng!",
     "oldPassword is not strong enough": "Mật khẩu cũ không đủ mạnh",
     "Invalid old password": "Mật khẩu cũ không đúng",
     "Insufficient balance": "Không đủ số dư",

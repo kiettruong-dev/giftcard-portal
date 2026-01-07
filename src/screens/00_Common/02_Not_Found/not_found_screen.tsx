@@ -24,16 +24,20 @@ const NotFoundScreen = () => {
     const { t } = useTranslation()
     const screens = useBreakpoint()
     const { mutationLogout } = useAuth()
-    const { role } = useGetToken()
+    const { type } = useGetToken()
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     const handleClick = () => {
         mutationLogout.mutate()
     }
     const handleBackToHome = () =>  {
-        const findMenu = items(t)?.find(( item ) => item?.role?.includes(role?.toUpperCase()) )
-        const url = findMenu?.children ? findMenu?.children[0]?.url : findMenu?.url
-        navigate(url ?? "/")
+        const findMenu = items(t).find((menu) => {
+            return menu.role.some((r) => JSON.parse(JSON.stringify(type)).includes(r));
+        });
+        const url = findMenu?.children
+            ? findMenu?.children[0]?.url
+            : findMenu?.url;
+        navigate(url ?? "/");
     }
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------

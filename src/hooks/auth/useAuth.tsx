@@ -30,9 +30,9 @@ export const useAuth = () => {
     // -------------------------- INIT --------------------------
     const queryUserInfo = useQuery({
         queryKey: [QUERY_KEY.IS_LOGIN],
-        queryFn: () => Promise.resolve(true),
+        queryFn: () => Promise.resolve(false),
         initialData: (): boolean => Boolean(accessToken),
-        enabled: true,
+        enabled: false,
     });
 
     const queryDialogPassword = useQuery({
@@ -45,16 +45,15 @@ export const useAuth = () => {
     // -------------------------- SET ---------------------------
     // -------------------------- HOOK --------------------------
     const mutationLogin = useMutation({
-        mutationFn: (data: { email: string; password: string }) =>
-            authApi.login(data),
+        mutationFn: (data: { email: string; password: string }) => authApi.login(data),
         onError: (error: any) => {
-            const errMessage = error?.response?.data?.error?.details
-            const join = typeof errMessage === "object" ? errMessage.join(", ") : errMessage
-            const errorOTP = "You can request an OTP in"
-            if( join.includes(errorOTP ) ) {
+            const errMessage = error?.response?.data?.error?.message
+            const codeErrorOtp = error?.response?.data?.error?.code
+            const join = typeof errMessage === "object" ? errMessage?.join(", ") : errMessage
+            if( codeErrorOtp === 9000 ) {
                 const iat = localStorage.getItem(EXPIREAT_KEY)
-                const seconds = dayjs(iat).diff(dayjs(),"seconds")
-                message.error(`Bạn có thể yêu cầu gửi OTP sau ${seconds + 1} giây nữa!`);
+                const seconds = dayjs(iat ?? dayjs().add(1, "minutes")).diff(dayjs(),"seconds")
+                message.error(`Bạn có thể yêu cầu đăng nhập sau ${seconds + 1} giây!`);
             } else {
                 message.error(`${t(join)}`);
             }
@@ -81,25 +80,32 @@ export const useAuth = () => {
     const mutationOtp = useMutation({
         mutationFn: (data: { email: string, requestId: string, otp: string }) => authApi.otp(data),
         onError: (error: any) => {
-            const errMessage = error?.response?.data?.error?.details
-            const join = typeof errMessage === "object" ? errMessage.join(", ") : errMessage
+            const errMessage = error?.response?.data?.error?.message
+            const join = typeof errMessage === "object" ? errMessage?.join(", ") : errMessage
             message.error(t(join));
         },
         onSuccess: (result:any) => {
             const mapping = [
                 { data: result?.data?.accessToken, key: ACCESS_KEY },
-                { data: result?.data?.systemEmployee?.role ?? "", key: ROLE_KEY },
-                { data: result?.data?.type, key: ACCOUNT_TYPE_KEY },
+                { data: [result?.data?.role], key: ACCOUNT_TYPE_KEY },
             ];
             setData(mapping);
             api.defaults.headers.common.Authorization = `Bearer ${result?.data.accessToken}`;
-            const findMenu = items(t)?.find((item) =>
-                item?.role?.includes(result?.data?.type)
-            );
+            const findMenu = items(t)?.find((item) => {
+                const roles = [result?.data?.role]
+                return roles?.find((role) => {
+                    return item?.role?.includes(role);
+                });
+            });
             const url = findMenu?.children
                 ? findMenu?.children[0]?.url
                 : findMenu?.url;
-            window.location.href = url ?? "/";
+            const pathname = window.location.pathname;
+            if( pathname !== "/") {
+                window.location.href = pathname
+            } else {
+                window.location.href = url ?? "/";
+            }            
         },
     });
 

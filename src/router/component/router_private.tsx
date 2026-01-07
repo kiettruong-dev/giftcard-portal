@@ -1,6 +1,6 @@
 
 // outsource
-import { type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 // component
 import LoginScreen from "@screens/00_Common/01_Login/login_screen";
@@ -20,16 +20,20 @@ const PrivateRoute = ({ children, required }: {children: ReactNode, required: Ac
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
-    // const hasRole = required?.includes(type as AccountType)
+    const hasRole = useMemo(() => {
+        return required?.find((item) => {
+            return type?.includes(item);
+        });
+    },[required, type])
     // -------------------------- MAIN --------------------------
     if ( !isLogin ) {
         return (
             <LoginScreen />
         );
     }
-    // if ( isLogin && !Boolean(hasRole) ) {
-    //     return <Navigate to={APP_URL.NOT_FOUND} replace />;
-    // }
+    if ( isLogin && !Boolean(hasRole) ) {
+        return <Navigate to={APP_URL.NOT_FOUND} replace />;
+    }
     return children
 };
 

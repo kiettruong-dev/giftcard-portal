@@ -1,5 +1,6 @@
 
 export const ACCOUNT_TYPE = {
+    ADMIN_ROOT: "ADMIN_ROOT",
     ADMIN: 'ADMIN',
     MERCHANT: 'MERCHANT',
     STAFF_SYSTEM: 'STAFF_SYSTEM',
