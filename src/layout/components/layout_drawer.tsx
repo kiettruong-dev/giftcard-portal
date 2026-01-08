@@ -9,7 +9,6 @@ import { useAuth, useGolbal } from '@hooks'
 // contexts
 // constants
 import { Logo } from '@assets'
-import { MENU_FULL_WIDTH } from '@contants'
 // styles
 const LayoutDrawer = () => {
   // -------------------------- VAR ---------------------------
@@ -34,7 +33,7 @@ const LayoutDrawer = () => {
       onClose={() => handleOpenMenu(!isCollapsed)}
       closeIcon={false}
       className='custom-drawer'
-      width={MENU_FULL_WIDTH}
+      size='default'
       title={
         <Row justify='center' align='middle'>
           <Image onClick={() => navigate('/')} alt='logo' src={Logo} preview={false} width="100%" height="auto" />

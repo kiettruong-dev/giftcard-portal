@@ -6,10 +6,11 @@ import {
     Modal,
     Popconfirm,
     Row,
-    Typography
+    Typography,
+    message
 } from "antd";
+import { useEffect, useState } from "react";
 import { IoCloseCircleOutline } from "react-icons/io5";
-import { useState } from "react";
 // components
 import NetworkForm from "./component/network_form";
 // hooks
@@ -23,7 +24,7 @@ const { Title } = Typography;
 
 const DialogNetworkEdit = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialog, handleChangeDialog } = useNetworkToken();
+    const { queryNetworkTokenDialog, handleChangeDialog, mutationNetworkEdit } = useNetworkToken();
     const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
@@ -37,11 +38,59 @@ const DialogNetworkEdit = () => {
     const handSubmit = () => {
         form.validateFields()
             .then((response) => {
-                console.log(response)
+                if( data?.data?._id ) {
+                    const formData = new FormData();
+                    formData.append("chainName", response?.chainName );
+                    formData.append("chainId", response?.chainId );
+                    formData.append("rpcScan", response?.rpcScan );
+                    formData.append("explorerUrl", response?.explorerUrl );
+                    formData.append("paymentContractAddress", response?.paymentContractAddress );
+                    formData.append("startBlock", response?.startBlock );
+                    formData.append("nativeBalanceThreshold", response?.nativeBalanceThreshold );
+                    formData.append("symbol", response?.symbol );
+                    formData.append("isTestnet", response?.isTestnet );
+                    formData.append("isActive", response?.isActive );
+                    formData.append("lastScannedBlock", response?.lastScannedBlock );
+                    if( response?.logo !== data?.data?.logoUrl ) {
+                        formData.append("logo", response?.logo?.originFileObj);
+                    }
+                    const dataUpdate = {
+                        id: data?.data?._id,
+                        info: formData
+                    }
+                    mutationNetworkEdit.mutate(dataUpdate)
+                } else {
+                    message.warning("Không tìm thấy Network. Vui lòng thử lại!")
+                }
+                
             })
             .catch((error) => console.log("Can not edit network", error));
     };
     // -------------------------- EFFECT ------------------------
+    useEffect(() => {
+        form.setFieldsValue({
+            chainId: data?.data?.chainId,
+            chainName: data?.data?.chainName,
+            explorerUrl: data?.data?.explorerUrl,
+            isTestnet: data?.data?.isTestnet,
+            lastScannedBlock: data?.data?.lastScannedBlock,
+            logo: data?.data?.logoUrl,
+            nativeBalanceThreshold: data?.data?.nativeBalanceThreshold,
+            paymentContractAddress: data?.data?.paymentContractAddress,
+            rpcs: data?.data?.rpcs,
+            rpcScan: data?.data?.rpcScan,
+            startBlock: data?.data?.startBlock,
+            symbol: data?.data?.symbol,
+            isActive: data?.data?.isActive
+        })
+    },[data?.data, form])
+
+    useEffect(() => {
+        if( !mutationNetworkEdit.isPending && mutationNetworkEdit.isSuccess ) {
+            handleClose()
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    },[mutationNetworkEdit.isPending, mutationNetworkEdit.isSuccess])
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
     return (
@@ -65,7 +114,11 @@ const DialogNetworkEdit = () => {
             >
                 <Row gutter={[24, 0]}>
                     <Col span={24}>
-                        <NetworkForm trigger={trigger} />
+                        <NetworkForm 
+                            trigger={trigger} 
+                            imgUrl={data?.data?.logoUrl} 
+                            isPageEdit 
+                        />
                     </Col>
                     <Col span={12}>
                         <Button
@@ -73,6 +126,7 @@ const DialogNetworkEdit = () => {
                             className='w-full'
                             onClick={handleClose}
                             size="small"
+                            disabled={mutationNetworkEdit.isPending}
                         >
                             Đóng
                         </Button>
@@ -89,6 +143,8 @@ const DialogNetworkEdit = () => {
                                 type='primary'
                                 className='w-full'
                                 size="small"
+                                disabled={mutationNetworkEdit.isPending}
+                                loading={mutationNetworkEdit.isPending}
                             >
                                 Chỉnh sửa
                             </Button>

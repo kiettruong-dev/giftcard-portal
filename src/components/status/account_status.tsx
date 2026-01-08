@@ -9,7 +9,7 @@ import { ContainerTag } from "./styled";
 
 const AccountStatus = ({
     status,
-    variant,
+    variant="text",
 }: {
     status: AccountStatusType | undefined;
     variant: "button" | "text";
@@ -43,9 +43,5 @@ const AccountStatus = ({
             {renderStatus.text}
         </ContainerTag>
     );
-};
-
-AccountStatus.defaultProps = {
-    variant: "button",
 };
 export default AccountStatus;

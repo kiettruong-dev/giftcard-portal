@@ -1,38 +1,92 @@
 // outsource
-import { Col, Form, Input, InputNumber, Row, Select } from "antd";
+import { Col, Form, Input, InputNumber, Row, Select, Switch } from "antd";
+import { useMemo } from "react";
 // components]
-import { Logo } from "@components";
+import { Logo, Network } from "@components";
 // hooks
 // function
 import { formatterInputNumber, parserInputNumber } from "@utils";
 // constants
 import { MAX_NUMBER_DECIMALS } from "@contants";
+import { useNetworkToken } from "@hooks";
 // styled
 
-const TokenForm = ({ trigger }: { trigger?: number }) => {
+const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trigger?: number, imgUrl?: string }) => {
     // -------------------------- VAR ---------------------------
-    const form = Form.useFormInstance()
-    const decimal = form.getFieldValue("decimal")
-    const precision = Number(decimal) > MAX_NUMBER_DECIMALS ? MAX_NUMBER_DECIMALS : Number(decimal) ?? 0
+    const { useInfiniteNetwork } = useNetworkToken();
+    const form = Form.useFormInstance();
+    const decimal = form.getFieldValue("decimal");
+    const precision = !decimal ? 0 :
+        Number(decimal) > MAX_NUMBER_DECIMALS
+            ? MAX_NUMBER_DECIMALS
+            : (Number(decimal) ?? 0);
+    const {
+        data: allNetwork,
+        fetchNextPage: fetchNextPageForNetwork,
+        hasNextPage: hasNextPageForNetwork,
+        isFetchingNextPage: isFetchingNextPageForNetwork,
+        isLoading: isLoadingForNetwork,
+    } = useInfiniteNetwork();
+    const option = [
+        { label: "Đang hoạt động", value: true },
+        { label: "Ngừng hoạt động", value: false },
+    ];
     // -------------------------- STATE -------------------------
+    const optNetwork = useMemo(() => {
+        return allNetwork?.pages.flatMap((page) =>
+            page?.networks.map((item) => ({
+                value: item.chainId,
+                label: item.chainName,
+                logoUrl: item?.logoUrl,
+            }))
+        );
+    }, [allNetwork?.pages]);
     // -------------------------- FUNCTION ----------------------
+    const onChangeNetwork = (value: string) => {
+        form.setFieldValue("chainId", value);
+    };
+
+    const onScrollForPosition = (event) => {
+        const { target } = event;
+        if (
+            target.scrollTop + target.offsetHeight >=
+            target.scrollHeight - 10
+        ) {
+            if (hasNextPageForNetwork && !isFetchingNextPageForNetwork) {
+                fetchNextPageForNetwork();
+            }
+        }
+    };
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
     return (
-        <Row gutter={[32,0]}>
+        <Row gutter={[32, 0]}>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Network'
-                    name='network'
+                    name='chainId'
                     rules={[
                         { required: true, message: "Network không được rỗng" },
                     ]}
                 >
                     <Select
-                        className="w-full"
-                        size="large"
-                        options={[]}
+                        className='w-full'
+                        size='large'
+                        placeholder="Chọn Network"
+                        options={optNetwork}
+                        loading={isLoadingForNetwork}
+                        listHeight={150}
+                        onPopupScroll={onScrollForPosition}
+                        onChange={onChangeNetwork}
+                        optionRender={(option) => (
+                            <Network
+                                chainName={option?.data?.label}
+                                logoUrl={option?.data?.logoUrl}
+                                isNotShowTooltip
+                            />
+                        )}
+                        allowClear
                     />
                 </Form.Item>
             </Col>
@@ -62,7 +116,7 @@ const TokenForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Decimal'
-                    name='decimal'
+                    name='decimals'
                     rules={[
                         {
                             required: true,
@@ -89,17 +143,19 @@ const TokenForm = ({ trigger }: { trigger?: number }) => {
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='Mức tối thiểu tạo e-voucher'
-                    name='minAmountVoucher'
+                    name='minVoucherAmount'
                     rules={[
                         {
                             required: true,
-                            message: "Mức tối thiểu tạo e-voucher không được rỗng",
+                            message:
+                                "Mức tối thiểu tạo e-voucher không được rỗng",
                         },
                         {
-                            type:"number",
+                            type: "number",
                             min: 0,
-                            message: "Mức tối thiểu tạo e-voucher phải lớn hơn 0"
-                        }
+                            message:
+                                "Mức tối thiểu tạo e-voucher phải lớn hơn 0",
+                        },
                     ]}
                 >
                     <InputNumber
@@ -115,17 +171,56 @@ const TokenForm = ({ trigger }: { trigger?: number }) => {
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
-                    label='Mức tối đa nắm giữa token trong ví'
-                    name='maxAmountInWallet'
+                    label='Mức tối thiểu nắm giữ trong ví'
+                    name='walletMinBalance'
                     rules={[
                         {
                             required: true,
-                            message: "Mức tối đa nắm giữ token trong ví",
+                            message: "Mức tối thiểu nắm giữ trong ví không được rỗng",
                         },
                         {
-                            type:"number",
+                            type: "number",
                             min: 0,
-                            message: "Mức tối đa nắm giữ token trong ví phải lớn hơn 0"
+                            message:
+                                "Mức tối thiểu nắm giữ trong ví phải lớn hơn 0",
+                        },
+                    ]}
+                >
+                    <InputNumber
+                        placeholder='Nhập mức tối thiểu nắm giữ trong ví'
+                        controls={false}
+                        size='large'
+                        formatter={formatterInputNumber}
+                        parser={(value) => parserInputNumber(value, precision)}
+                        precision={precision}
+                        className='w-full'
+                    />
+                </Form.Item>
+            </Col>
+            <Col xl={12} lg={12} md={12} xs={24}>
+                <Form.Item
+                    label='Mức tối đa nắm giữa trong ví'
+                    name='walletMaxBalance'
+                    dependencies={['walletMinBalance']}
+                    rules={[
+                        // {
+                        //     required: true,
+                        //     message: "Mức tối đa nắm giữ trong ví không được rỗng",
+                        // },
+                        // {
+                        //     type: "number",
+                        //     min: 0,
+                        //     message:
+                        //         "Mức tối đa nắm giữ trong ví phải lớn hơn 0",
+                        // },
+                        {
+                            validator: (_, value) => {
+                              const walletMinBalance = form.getFieldValue('walletMinBalance')
+                              if (typeof walletMinBalance === 'number' && value <= walletMinBalance) {
+                                return Promise.reject('Mức tối đa nắm giữ không nhỏ hơn mức tối thiểu nắm giữ')
+                              }
+                              return Promise.resolve()
+                            }
                         }
                     ]}
                 >
@@ -142,37 +237,33 @@ const TokenForm = ({ trigger }: { trigger?: number }) => {
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
-                    label='Mức tối thiểu nắm giữa token trong ví'
-                    name='minAmountInWallet'
-                    rules={[
-                        {
-                            required: true,
-                            message: "Mức tối thiểu nắm giữ token trong ví",
-                        },
-                        {
-                            type:"number",
-                            min: 0,
-                            message: "Mức tối thiểu nắm giữ token trong ví phải lớn hơn 0"
-                        }
-                    ]}
+                    label='Testnet'
+                    name='isTestnet'
+                    initialValue={false}
                 >
-                    <InputNumber
-                        placeholder='Nhập mức tối thiểu nắm giữ token trong ví'
-                        controls={false}
-                        size='large'
-                        formatter={formatterInputNumber}
-                        parser={(value) => parserInputNumber(value, precision)}
-                        precision={precision}
-                        className='w-full'
-                    />
+                    <Switch size='default' />
                 </Form.Item>
             </Col>
+            {isPageEdit && (
+                <Col xl={12} lg={12} md={12} xs={24}>
+                    <Form.Item label='Trạng thái' name='isActive'>
+                        <Select
+                            className='w-full'
+                            options={option}
+                            size='large'
+                        />
+                    </Form.Item>
+                </Col>
+            )}
             <Col span={24}>
                 <Form.Item
                     label='Địa chỉ contract'
-                    name='contractAddress'
+                    name='tokenAddress'
                     rules={[
-                        { required: true, message: "Địa chỉ contract không được rỗng" },
+                        {
+                            required: true,
+                            message: "Địa chỉ contract không được rỗng",
+                        },
                         {
                             type: "string",
                             max: 42,
@@ -188,7 +279,7 @@ const TokenForm = ({ trigger }: { trigger?: number }) => {
                 </Form.Item>
             </Col>
             <Col span={24}>
-                <Logo trigger={trigger} />
+                <Logo trigger={trigger} imgUrl={imgUrl} />
             </Col>
         </Row>
     );

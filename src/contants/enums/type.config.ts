@@ -10,13 +10,20 @@ export const ACCOUNT_TYPE = {
 export const ACCOUNT_STATUS = {
     ACTIVE: "ACTIVE",
     INACTIVE: "INACTIVE"
-}
+} as const
 
 export interface CommonFilterType {
     page: number,
     pageSize: number,
     search?: string | null
 }
+
+export interface PaginationType {
+    page: number,
+    pageSize: number,
+    total: number
+}
+
 export type AccountType = keyof typeof ACCOUNT_TYPE
 export type AccountStatusType = keyof typeof ACCOUNT_STATUS
 

@@ -5,6 +5,9 @@ import DialogNetworkAdd from "./dialog/dialog_network_add";
 import NetworkList from "./component/network_list";
 import DialogNetworkEdit from "./dialog/dialog_network_edit";
 import NetworkTokenFilter from "./component/network_token_filter";
+import DialogRpcList from "./dialog/dialog_rpc_list";
+import DialogRpcEdit from "./dialog/dialog_rpc_edit";
+import DialogRpcAdd from "./dialog/dialog_rpc_add";
 // hooks
 import { useNetworkToken } from "@hooks";
 // function
@@ -43,7 +46,7 @@ const NetworkScreen = () => {
                     </Button>
                 </Flex>
                 <Col span={24}>
-                    <NetworkTokenFilter />
+                    <NetworkTokenFilter placeholder="Nhập tên Network" />
                 </Col>
                 <Col span={24}>
                     <NetworkList />
@@ -51,6 +54,9 @@ const NetworkScreen = () => {
             </Row>
             <DialogNetworkAdd />
             <DialogNetworkEdit />
+            <DialogRpcList />
+            <DialogRpcEdit />
+            <DialogRpcAdd />
         </Layout.Content>
     );
 };

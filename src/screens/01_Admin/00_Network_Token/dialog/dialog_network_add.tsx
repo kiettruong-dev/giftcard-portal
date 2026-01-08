@@ -37,10 +37,10 @@ const DialogNetworkAdd = () => {
     const handSubmit = () => {
         form.validateFields()
             .then((response) => {
+                const rpcs = response?.rpcs
                 const formData = new FormData();
                 formData.append("chainName", response?.chainName );
                 formData.append("chainId", response?.chainId );
-                formData.append("rpc", response?.rpc );
                 formData.append("rpcScan", response?.rpcScan );
                 formData.append("logo", response?.logo?.originFileObj);
                 formData.append("explorerUrl", response?.explorerUrl );
@@ -49,6 +49,9 @@ const DialogNetworkAdd = () => {
                 formData.append("nativeBalanceThreshold", response?.nativeBalanceThreshold );
                 formData.append("symbol", response?.symbol );
                 formData.append("isTestnet", response?.isTestnet );
+                rpcs.forEach((value) => {
+                    formData.append("rpcs[]", value);
+                });
                 mutationNetworkAdd.mutate(formData)
             })
             .catch((error) => console.log("Can not create new network", error));

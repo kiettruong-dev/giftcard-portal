@@ -1,22 +1,43 @@
 // outsource
-import { Form, Input, InputNumber, Row, Col, Switch } from "antd";
+import {
+    Col,
+    Form,
+    Input,
+    InputNumber,
+    Row,
+    Select,
+    Switch
+} from "antd";
 // components]
-import { Logo } from "@components";
+import { Logo, Rpsc } from "@components";
 import { formatterInputNumber, parserInputNumber } from "@utils";
 // hooks
 // function
 // constants
 // styled
 
-const NetworkForm = ({ trigger }: { trigger?: number }) => {
+const NetworkForm = ({
+    trigger,
+    imgUrl,
+    isPageEdit,
+}: {
+    trigger?: number;
+    imgUrl?: string;
+    isPageEdit?: boolean;
+}) => {
     // -------------------------- VAR ---------------------------
+    const form = Form.useFormInstance()
+    const option = [
+        { label: "Đang hoạt động", value: true },
+        { label: "Ngừng hoạt động", value: false },
+    ];
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
     return (
-        <Row gutter={[32,0]}>
+        <Row gutter={[32, 0]}>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
                     label='ChainID'
@@ -82,31 +103,6 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
-                    label='Block bắt đầu quét'
-                    name='startBlock'
-                    rules={[
-                        {
-                            required: true,
-                            message: "Block bắt đầu quét không được rỗng",
-                        },
-                        {
-                            type: "number",
-                            min: 0,
-                            message: "Block bắt đầu quét lớn hơn 0",
-                        },
-                    ]}
-                >
-                    <InputNumber
-                        placeholder='Nhập block bắt đầu quét'
-                        controls={false}
-                        size='large'
-                        precision={0}
-                        className='w-full'
-                    />
-                </Form.Item>
-            </Col>
-            <Col xl={12} lg={12} md={12} xs={24}>
-                <Form.Item
                     label='Mức phí gas tối thiểu'
                     name='nativeBalanceThreshold'
                     rules={[
@@ -134,6 +130,68 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
+                    label='Block bắt đầu quét'
+                    name='startBlock'
+                    rules={[
+                        {
+                            required: true,
+                            message: "Block bắt đầu quét không được rỗng",
+                        },
+                        {
+                            type: "number",
+                            min: 0,
+                            message: "Block bắt đầu quét lớn hơn 0",
+                        },
+                    ]}
+                >
+                    <InputNumber
+                        placeholder='Nhập block bắt đầu quét'
+                        controls={false}
+                        size='large'
+                        precision={0}
+                        className='w-full'
+                    />
+                </Form.Item>
+            </Col>
+            { isPageEdit &&
+                <Col xl={12} lg={12} md={12} xs={24}>
+                    <Form.Item
+                        label='Block quét gần nhất'
+                        name='lastScannedBlock'
+                        dependencies={['startBlock']}
+                        rules={[
+                            {
+                                required: true,
+                                message: "Block quét gần nhất không được rỗng",
+                            },
+                            {
+                                type: "number",
+                                min: 0,
+                                message: "Block quét gần nhất lớn hơn 0",
+                            },
+                            {
+                                validator: (_, value) => {
+                                  const startBlock = form.getFieldValue('startBlock')
+                                  if (typeof startBlock === 'number' && value <= startBlock) {
+                                    return Promise.reject('Block quét gần nhất không được nhở hơn block bắt đầu quét')
+                                  }
+                                  return Promise.resolve()
+                                }
+                            }
+                        ]}
+                    >
+                        <InputNumber
+                            placeholder='Nhập block quét gần nhất'
+                            controls={false}
+                            size='large'
+                            precision={0}
+                            className='w-full'
+                        />
+                    </Form.Item>
+                </Col>
+            }
+            <Col xl={12} lg={12} md={12} xs={24}>
+                <Form.Item
                     label='Block Explorer'
                     name='explorerUrl'
                     rules={[
@@ -156,30 +214,25 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
                     name='isTestnet'
                     initialValue={false}
                 >
-                    <Switch size="default" />
+                    <Switch size='default' />
                 </Form.Item>
             </Col>
-            <Col span={24}>
-                <Form.Item
-                    label='RPC'
-                    name='rpc'
-                    rules={[
-                        { required: true, message: "RPC không được rỗng" },
-                        {
-                            type: "string",
-                            max: 256,
-                            message: "RPC không quá 256 ký tự",
-                        },
-                    ]}
-                >
-                    <Input
-                        placeholder='Nhập RPC'
-                        size='large'
-                        className='w-full'
-                    />
-                </Form.Item>
-            </Col>
-
+            {isPageEdit && (
+                <Col xl={12} lg={12} md={12} xs={24}>
+                    <Form.Item label='Trạng thái' name='isActive'>
+                        <Select
+                            className='w-full'
+                            options={option}
+                            size='large'
+                        />
+                    </Form.Item>
+                </Col>
+            )}
+            { !isPageEdit &&
+                <Col span={24}>
+                    <Rpsc />
+                </Col>
+            }
             <Col span={24}>
                 <Form.Item
                     label='RPC Scan'
@@ -220,7 +273,7 @@ const NetworkForm = ({ trigger }: { trigger?: number }) => {
                 </Form.Item>
             </Col>
             <Col span={24}>
-                <Logo trigger={trigger} />
+                <Logo trigger={trigger} imgUrl={imgUrl} />
             </Col>
         </Row>
     );

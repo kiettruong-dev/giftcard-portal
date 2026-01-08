@@ -6,6 +6,7 @@ import TokenList from "./component/token_list";
 import DialogTokenEdit from "./dialog/dialog_token_edit";
 // hooks
 import { useNetworkToken } from "@hooks";
+import NetworkTokenFilter from "./component/network_token_filter";
 // function
 // constants
 // styled
@@ -41,6 +42,13 @@ const TokenScreen = () => {
                         Thêm Token
                     </Button>
                 </Flex>
+                <Col span={24}>
+                    <NetworkTokenFilter 
+                        placeholder="Nhập tên, symbol"
+                        isShowNetwork
+                        isShowTokenType
+                    />
+                </Col>
                 <Col span={24}>
                     <TokenList />
                 </Col>

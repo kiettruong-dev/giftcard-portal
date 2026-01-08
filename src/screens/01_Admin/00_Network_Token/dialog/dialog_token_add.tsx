@@ -22,7 +22,7 @@ const { Title } = Typography;
 
 const DialogTokenAdd = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialog, handleChangeDialog } = useNetworkToken();
+    const { queryNetworkTokenDialog, handleChangeDialog, mutationTokenAdd } = useNetworkToken();
     const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
@@ -34,7 +34,17 @@ const DialogTokenAdd = () => {
     const handSubmit = () => {
         form.validateFields()
             .then((response) => {
-                console.log(response)
+                const formData = new FormData();
+                formData.append("chainId", response?.chainId );
+                formData.append("isTestnet", response?.isTestnet );
+                formData.append("tokenAddress", response?.tokenAddress );
+                formData.append("logo", response?.logo?.originFileObj);
+                formData.append("decimals", response?.decimals );
+                formData.append("symbol", response?.symbol );
+                formData.append("minVoucherAmount", response?.minVoucherAmount );
+                formData.append("walletMinBalance", response?.walletMinBalance );
+                formData.append("walletMaxBalance", response?.walletMaxBalance );
+                mutationTokenAdd.mutate(formData)
             })
             .catch((error) => console.log("Can not create new token", error));
     };
