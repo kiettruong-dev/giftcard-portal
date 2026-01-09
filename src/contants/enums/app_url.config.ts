@@ -9,5 +9,8 @@ export enum APP_URL {
     MANAGER_TOKEN = "/admin/manager-token",
     // BALANCE
     BALANCE_ONCHAIN = "/admin/balance/onchain",
-    BALANCE_BANK = "/admin/balance/bank"
+    BALANCE_BANK = "/admin/balance/bank",
+    // USER
+    USER_LIST = "/admin/user",
+    USER_DETAIL = "/admin/user/:id"
 }

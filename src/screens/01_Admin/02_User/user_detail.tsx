@@ -1,0 +1,75 @@
+// outsource
+import { Breadcrumb, Col, Layout, Row, Tabs, Typography } from "antd";
+import { useNavigate } from "react-router-dom";
+import { MdOutlineHistory } from "react-icons/md";
+import { PiGift } from "react-icons/pi";
+import { LiaGiftsSolid } from "react-icons/lia";
+// components
+import UserInfo from "./component/user_info";
+import UserGiftcards from "./component/user_gitftcards";
+import UserEvoucher from "./component/user_evoucher";
+import UserHistoryStatus from "./component/user_history_status";
+// hooks
+// function
+// constants
+import { APP_URL } from "@contants";
+// styled
+
+const { Link } = Typography;
+
+const UserDetail = () => {
+    // -------------------------- VAR ---------------------------
+    const navigate = useNavigate();
+    // -------------------------- STATE -------------------------
+    // -------------------------- FUNCTION ----------------------
+    // -------------------------- EFFECT ------------------------
+    // -------------------------- RENDER ------------------------
+    const items = [
+        {
+            key: "1",
+            label: `eGiftCards đang sở hữu`,
+            children: <UserGiftcards />,
+            icon: <LiaGiftsSolid size={16} />,
+        },
+        {
+            key: "2",
+            label: `eVoucher đang sơ hữu`,
+            children: <UserEvoucher />,
+            icon: <PiGift size={16} />,
+        },
+        {
+            key: "3",
+            label: `Lịch sử thay đổi trạng thái`,
+            children: <UserHistoryStatus />,
+            icon: <MdOutlineHistory size={18} />,
+        },
+    ];
+    // -------------------------- MAIN --------------------------
+    return (
+        <Layout.Content>
+            <Breadcrumb
+                items={[
+                    {
+                        title: (
+                            <Link onClick={() => navigate(APP_URL.USER_LIST)}>
+                                Danh sách người dùng
+                            </Link>
+                        ),
+                    },
+                    { title: "Nguyễn Văn A" },
+                ]}
+            />
+            <UserInfo />
+            <Row className='mt-32 custom-container-page' gutter={[0, 10]}>
+                <Col span={24} className="mt-16">
+                    <Tabs
+                        defaultActiveKey='1'
+                        items={items}
+                        className='px-22'
+                    />
+                </Col>
+            </Row>
+        </Layout.Content>
+    );
+};
+export default UserDetail;

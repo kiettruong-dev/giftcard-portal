@@ -32,7 +32,7 @@ const NotFoundScreen = () => {
     }
     const handleBackToHome = () =>  {
         const findMenu = items(t).find((menu) => {
-            return menu.role.some((r) => JSON.parse(JSON.stringify(type)).includes(r));
+            return menu.role.some((r) => JSON.parse(JSON.stringify(type))?.includes(r));
         });
         const url = findMenu?.children
             ? findMenu?.children[0]?.url

@@ -12,7 +12,7 @@ const AccountStatus = ({
     variant="text",
 }: {
     status: AccountStatusType | undefined;
-    variant: "button" | "text";
+    variant?: "button" | "text";
 }) => {
     // -------------------------- VAR ---------------------------
     const mappingStatus = {

@@ -26,7 +26,7 @@ const LayoutSiderMenu = ({ isMobile }: { isMobile?: boolean }) => {
     // -------------------------- MENU --------------------------
     const menuItems = items(t);
     const filterMenu = menuItems.filter((menu) => {
-        return menu.role.some((r) => JSON.parse(JSON.stringify(type)).includes(r));
+        return menu.role.some((r) => JSON.parse(JSON.stringify(type))?.includes(r));
     });
     // -------------------------- FUNCTIONS ---------------------
     const handleClick = (url: string | undefined) => {

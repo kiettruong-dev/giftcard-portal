@@ -10,7 +10,8 @@ import TokenScreen from "@screens/01_Admin/00_Network_Token/token_sreen";
 import BalanceBankScreen from "@screens/01_Admin/01_Balance/balance_bank_screen"
 import BalanceOnChainScreen from "@screens/01_Admin/01_Balance/balance_onchain_screen"
 import ProfileScreen from "@screens/00_Common/04_Profile/profile_screen"
-
+import UserScreen from "@screens/01_Admin/02_User/user_screen"
+import UserDetail from "@screens/01_Admin/02_User/user_detail"
 // hooks
 // function
 // constants
@@ -62,9 +63,25 @@ export const routerPrivate = createBrowserRouter([
                     </PrivateRoute>
                 ),
             },
+            {
+                path: APP_URL.USER_LIST,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <UserScreen />
+                    </PrivateRoute>
+                ),
+            },
+            {
+                path: APP_URL.USER_DETAIL,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <UserDetail />
+                    </PrivateRoute>
+                ),
+            },
         ],
-        errorElement: <ErrorScreen />,
-    }, 
+        errorElement: <ErrorScreen />, 
+    },  
     {
         path: "*",
         element: <NotFoundScreen />,   
