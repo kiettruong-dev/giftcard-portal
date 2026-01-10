@@ -1,6 +1,6 @@
 // outsource
 import { Breadcrumb, Col, Layout, Row, Tabs, Typography } from "antd";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { MdOutlineHistory } from "react-icons/md";
 import { PiGift } from "react-icons/pi";
 import { LiaGiftsSolid } from "react-icons/lia";
@@ -9,7 +9,9 @@ import UserInfo from "./component/user_info";
 import UserGiftcards from "./component/user_gitftcards";
 import UserEvoucher from "./component/user_evoucher";
 import UserHistoryStatus from "./component/user_history_status";
+import DialogUserStatus from "./dialog/dialog_user_status";
 // hooks
+import { useUser } from "@hooks";
 // function
 // constants
 import { APP_URL } from "@contants";
@@ -20,8 +22,11 @@ const { Link } = Typography;
 const UserDetail = () => {
     // -------------------------- VAR ---------------------------
     const navigate = useNavigate();
+    const { id } = useParams()
+    const { useUserDetail } = useUser()
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
+    const { data, isLoading } = useUserDetail(id?.toString() ?? "")
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     const items = [
@@ -59,7 +64,7 @@ const UserDetail = () => {
                     { title: "Nguyễn Văn A" },
                 ]}
             />
-            <UserInfo />
+            <UserInfo user={data} isLoading={isLoading} />
             <Row className='mt-32 custom-container-page' gutter={[0, 10]}>
                 <Col span={24} className="mt-16">
                     <Tabs
@@ -69,6 +74,7 @@ const UserDetail = () => {
                     />
                 </Col>
             </Row>
+            <DialogUserStatus />
         </Layout.Content>
     );
 };

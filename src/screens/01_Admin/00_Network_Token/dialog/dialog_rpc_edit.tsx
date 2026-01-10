@@ -37,7 +37,11 @@ const DialogRpcEdit = () => {
                             isActive: response?.isActive
                         }
                     }
-                    mutationRpcEdit.mutate(dataEdit)
+                    mutationRpcEdit.mutate(dataEdit, {
+                        onSuccess: () => {
+                            handleClose()
+                        }
+                    })
                 }
             })
             .catch((error) => console.log("Can not edit rpc", error));
@@ -53,13 +57,6 @@ const DialogRpcEdit = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data]);
-
-    useEffect(() => {
-        if(!mutationRpcEdit.isPending && mutationRpcEdit.isSuccess) {
-            handleClose()
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[mutationRpcEdit.isPending, mutationRpcEdit.isSuccess])
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
     return (

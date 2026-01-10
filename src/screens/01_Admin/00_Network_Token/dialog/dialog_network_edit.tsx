@@ -58,7 +58,11 @@ const DialogNetworkEdit = () => {
                         id: data?.data?._id,
                         info: formData
                     }
-                    mutationNetworkEdit.mutate(dataUpdate)
+                    mutationNetworkEdit.mutate(dataUpdate, {
+                        onSuccess: () => {
+                            handleClose()
+                        }
+                    })
                 } else {
                     message.warning("Không tìm thấy Network. Vui lòng thử lại!")
                 }
@@ -84,13 +88,6 @@ const DialogNetworkEdit = () => {
             isActive: data?.data?.isActive
         })
     },[data?.data, form])
-
-    useEffect(() => {
-        if( !mutationNetworkEdit.isPending && mutationNetworkEdit.isSuccess ) {
-            handleClose()
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[mutationNetworkEdit.isPending, mutationNetworkEdit.isSuccess])
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
     return (

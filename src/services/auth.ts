@@ -6,6 +6,10 @@ const login = async (data: { email: string, password: string }) => {
     return (await api.post(API.LOGIN, data))?.data
 }
 
+const resendOtp = async (data: { email: string }) => {
+    return (await api.post(API.RESEND_OTP, data))?.data
+}
+
 const otp = async (data: { email: string, requestId: string, otp: string }) => {
     return (await api.post(API.OTP, data))?.data
 }
@@ -32,5 +36,6 @@ export const authApi = {
     profile,
     otp,
     changePassword,
-    confirmPassword
+    confirmPassword,
+    resendOtp
 }

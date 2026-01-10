@@ -1,5 +1,5 @@
 // node_modules
-import { Avatar, Badge, Divider, Flex, Grid, Popover, Typography } from "antd";
+import { Avatar, Badge, Button, Divider, Flex, Grid, Popover, Typography } from "antd";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BsList } from "react-icons/bs";
@@ -77,9 +77,19 @@ const LayoutHeader = ({ width }: { width: number }) => {
                 <Text>Đổi mật khẩu</Text>
             </Flex>
             <Divider style={{ margin: 0 }} />
-            <Flex gap={14} className='cursor-pointer' onClick={() => mutationLogout.mutate()}>
-                <CiLogout color='#ff4d4f' size={24} />
-                <Text type='danger'>Đăng xuất</Text>
+            <Flex>
+                <Button 
+                    type="primary" 
+                    icon={<CiLogout size={24} />} 
+                    danger
+                    size="small"
+                    className="w-full"
+                    onClick={() => mutationLogout.mutate()}
+                    disabled={mutationLogout.isPending}
+                    loading={mutationLogout.isPending}
+                >
+                    Đăng xuất
+                </Button>
             </Flex>
         </ContainerContent>
     );

@@ -8,8 +8,10 @@ export const ACCOUNT_TYPE = {
 } as const
 
 export const ACCOUNT_STATUS = {
+    ALL: "ALL",
     ACTIVE: "ACTIVE",
-    INACTIVE: "INACTIVE"
+    INACTIVE: "INACTIVE",
+    PENDING_VERIFICATION: "PENDING_VERIFICATION"
 } as const
 
 export interface CommonFilterType {
@@ -24,6 +26,24 @@ export interface PaginationType {
     total: number
 }
 
+export const KYC_STATUS = {
+    ALL: "ALL",
+    NOT_SUBMITTED: 'NOT_SUBMITTED',
+    PENDING: 'PENDING',
+    VERIFIED: 'VERIFIED',
+    REJECTED: 'REJECTED',
+} as const 
+
+export const ACCOUNT_METHOD = {
+    ALL: "ALL",
+    MANUAL: "MANUAL",
+    GOOGLE: "GOOGLE"
+}
+
 export type AccountType = keyof typeof ACCOUNT_TYPE
 export type AccountStatusType = keyof typeof ACCOUNT_STATUS
+export type KycStatusType = keyof typeof KYC_STATUS
+export type AccountMethodType = keyof typeof ACCOUNT_METHOD
 
+
+    

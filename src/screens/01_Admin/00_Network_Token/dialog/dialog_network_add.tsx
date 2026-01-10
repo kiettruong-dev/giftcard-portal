@@ -8,8 +8,8 @@ import {
     Row,
     Typography
 } from "antd";
+import { useState } from "react";
 import { IoCloseCircleOutline } from "react-icons/io5";
-import { useEffect, useState } from "react";
 // components
 import NetworkForm from "./component/network_form";
 // hooks
@@ -52,19 +52,17 @@ const DialogNetworkAdd = () => {
                 rpcs.forEach((value) => {
                     formData.append("rpcs[]", value);
                 });
-                mutationNetworkAdd.mutate(formData)
+                mutationNetworkAdd.mutate(formData, {
+                    onSuccess: () => {
+                        handleClose()
+                    }
+                })
             })
             .catch((error) => console.log("Can not create new network", error));
     };
     
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
-    useEffect(() => {
-        if( !mutationNetworkAdd.isPending && mutationNetworkAdd.isSuccess) {
-            handleClose()
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[mutationNetworkAdd.isPending, mutationNetworkAdd.isSuccess])
     // -------------------------- MAIN --------------------------
     return (
         <Modal

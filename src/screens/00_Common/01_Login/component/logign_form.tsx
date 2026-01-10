@@ -28,7 +28,7 @@ const { Countdown } = Statistic;
 const LoginForm = () => {
     // -------------------------- VAR ---------------------------
     const [form] = Form.useForm();
-    const { mutationLogin, mutationOtp } = useAuth();
+    const { mutationLogin, mutationOtp, mutationResendOtp } = useAuth();
     // -------------------------- STATE -------------------------
     const [authData, setAuthData] = useState({
         username: "",
@@ -78,10 +78,9 @@ const LoginForm = () => {
         const { name, value } = e.target;
         setAuthData({ ...authData, [name]: value });
     };
-    const handleSendOtp = () => {
-        mutationLogin.mutate({
+    const handleReSendOtp = () => {
+        mutationResendOtp.mutate({
             email: authData?.username,
-            password: authData?.password,
         });
     };
 
@@ -117,7 +116,7 @@ const LoginForm = () => {
     const renderOtp = () => (
         <Fragment>
             {!isBlockByEmail ? (
-                <Link onClick={handleSendOtp} strong underline>
+                <Link onClick={handleReSendOtp} strong underline disabled={mutationResendOtp.isPending}>
                     Gửi lại mã xác nhận
                 </Link>
             ) : (

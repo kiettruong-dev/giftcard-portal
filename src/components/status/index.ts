@@ -1,1 +1,3 @@
 export { default as AccountStatus } from "./account_status";
+export { default as AccountMethod } from "./account_method";
+export { default as KycStatus } from "./kyc_status";

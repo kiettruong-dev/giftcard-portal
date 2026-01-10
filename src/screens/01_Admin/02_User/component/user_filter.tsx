@@ -9,6 +9,7 @@ import { useDebounce } from "@utils";
 import { useUser } from "@hooks";
 // constants
 import { type UserFilterType } from "@types";
+import { ACCOUNT_METHOD, ACCOUNT_STATUS, KYC_STATUS, type AccountMethodType, type AccountStatusType, type KycStatusType } from "@contants";
 // styled
 
 const UserFilter = () => {
@@ -16,10 +17,25 @@ const UserFilter = () => {
     const { queryUserFilter, handleChangeFilter } = useUser();
     const { data: filter } = queryUserFilter;
     const optForStatus = [
-        { label: "Tất cả", value: "ALL" },
-        { label: "Đang hoạt động", value: true },
-        { label: "Ngừng hoạt động", value: false },
+        { label: "Tất cả", value: ACCOUNT_STATUS.ALL },
+        { label: "Đang hoạt động", value: ACCOUNT_STATUS.ACTIVE },
+        { label: "Ngừng hoạt động", value: ACCOUNT_STATUS.INACTIVE },
+        { label: "Chờ xác nhận", value: ACCOUNT_STATUS.PENDING_VERIFICATION },
     ];
+    const optForMethod = [
+        { label: "Tất cả", value: ACCOUNT_METHOD.ALL },
+        { label: "Thủ công", value: ACCOUNT_METHOD.MANUAL },
+        { label: "Google", value: ACCOUNT_METHOD.GOOGLE },
+    ];
+
+    const optForKyc = [
+        { label: "Tất cả", value: KYC_STATUS.ALL },
+        { label: "Đã xác thực", value: KYC_STATUS.VERIFIED },
+        { label: "Đang chờ duyệt", value: KYC_STATUS.PENDING },
+        { label: "Từ chối", value: KYC_STATUS.REJECTED },
+        { label: "Chưa xác thực", value: KYC_STATUS.NOT_SUBMITTED },
+    ];
+
     // -------------------------- STATE -------------------------
     const [query, setQuery] = useState("");
     const debouncedQuery = useDebounce(query, 500);
@@ -29,7 +45,7 @@ const UserFilter = () => {
     ) => {
         setQuery(e?.target?.value ?? "");
     };
-    const onChangeTestnet = (value: "ALL" | boolean) => {
+    const onChangeTestnet = (value: AccountStatusType | null) => {
         const data: UserFilterType = {
             ...filter,
             status: value,
@@ -37,6 +53,25 @@ const UserFilter = () => {
         };
         handleChangeFilter(data);
     };
+
+    const onChangeMethod = (value: AccountMethodType | null) => {
+        const data: UserFilterType = {
+            ...filter,
+            method: value,
+            page: 1,
+        };
+        handleChangeFilter(data);
+    };
+
+    const onChangeKyc = (value: KycStatusType | null) => {
+        const data: UserFilterType = {
+            ...filter,
+            kycStatus: value,
+            page: 1,
+        };
+        handleChangeFilter(data);
+    };
+
     // -------------------------- EFFECT ------------------------
     useEffect(() => {
         const data = {
@@ -57,14 +92,48 @@ const UserFilter = () => {
                 md={{ flex: "150px" }}
                 xs={24}
             >
-                <Tooltip title='Testnet'>
+                <Tooltip title='Trạng thái'>
                     <Select
-                        placeholder='Testnet'
+                        placeholder='Chọn trạng thái'
                         size='large'
                         options={optForStatus}
                         className='w-full'
                         value={filter?.status}
                         onChange={onChangeTestnet}
+                    />
+                </Tooltip>
+            </Col>
+            <Col
+                xl={{ flex: "220px" }}
+                lg={{ flex: "150px" }}
+                md={{ flex: "150px" }}
+                xs={24}
+            >
+                <Tooltip title='Trạng thái KYC'>
+                    <Select
+                        placeholder='Chọn trạng thái KYC'
+                        size='large'
+                        options={optForKyc}
+                        className='w-full'
+                        value={filter?.kycStatus}
+                        onChange={onChangeKyc}
+                    />
+                </Tooltip>
+            </Col>
+            <Col
+                xl={{ flex: "220px" }}
+                lg={{ flex: "150px" }}
+                md={{ flex: "150px" }}
+                xs={24}
+            >
+                <Tooltip title='Hình thức tài khoản'>
+                    <Select
+                        placeholder='Chọn hình thức tài khoản'
+                        size='large'
+                        options={optForMethod}
+                        className='w-full'
+                        value={filter?.method}
+                        onChange={onChangeMethod}
                     />
                 </Tooltip>
             </Col>

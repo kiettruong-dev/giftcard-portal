@@ -44,7 +44,11 @@ const DialogTokenAdd = () => {
                 formData.append("minVoucherAmount", response?.minVoucherAmount );
                 formData.append("walletMinBalance", response?.walletMinBalance );
                 formData.append("walletMaxBalance", response?.walletMaxBalance );
-                mutationTokenAdd.mutate(formData)
+                mutationTokenAdd.mutate(formData, {
+                    onSuccess: () => {
+                        handleClose()
+                    }
+                })
             })
             .catch((error) => console.log("Can not create new token", error));
     };

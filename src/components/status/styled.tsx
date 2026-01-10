@@ -3,7 +3,7 @@ import styled, { css } from "styled-components";
 export const ContainerTag = styled.div<{
     variant: "text" | "button";
     color: string;
-    $background: string;
+    $background?: string;
 }>`
     color: ${({ color }) => color};
     font-weight: 600;

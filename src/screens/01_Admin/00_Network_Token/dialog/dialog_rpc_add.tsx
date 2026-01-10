@@ -16,7 +16,6 @@ import { useNetworkToken } from "@hooks";
 // function
 // constants
 import { FORM } from "@contants";
-import { useEffect } from "react";
 // styled
 
 const { Title } = Typography;
@@ -43,19 +42,17 @@ const DialogRpcAdd = () => {
                             priority: response?.priority
                         }
                     }
-                    mutationRpcAdd.mutate(dataCreate)
+                    mutationRpcAdd.mutate(dataCreate, {
+                        onSuccess: () => {
+                            handleClose()
+                        }
+                    })
                 }
             })
             .catch((error) => console.log("Can not add rpc", error));
     };
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
-    useEffect(() => {
-        if(!mutationRpcAdd.isPending && mutationRpcAdd.isSuccess){
-            handleClose()
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[mutationRpcAdd.isPending, mutationRpcAdd.isSuccess])
     // -------------------------- MAIN --------------------------
     return (
         <Modal

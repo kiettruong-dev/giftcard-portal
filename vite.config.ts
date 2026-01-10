@@ -45,7 +45,7 @@ export default ({ mode }: any) => {
       target: 'esnext',
       minify: 'esbuild',
       cssCodeSplit: true,
-      sourcemap: false,
+      sourcemap: "hidden",
       commonjsOptions: {
         ignoreTryCatch: false,
       }

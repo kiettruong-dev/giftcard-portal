@@ -1,5 +1,3 @@
-
- 
 import { ACCESS_KEY, ACCOUNT_TYPE_KEY, API, ROLE_KEY } from '@contants';
 import { useCookie, useGetToken } from '@utils';
 import axios, { type AxiosError } from 'axios';
@@ -11,7 +9,6 @@ export const api = axios.create({
         'Content-Type': 'application/json',
         "ngrok-skip-browser-warning": "true"
     },
-
 });
 
 api.interceptors.request.use(

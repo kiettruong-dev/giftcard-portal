@@ -26,6 +26,11 @@ const AccountStatus = ({
             background: "#DA2A2A1A",
             text: "Ngừng hoạt động",
         },
+        [ACCOUNT_STATUS.PENDING_VERIFICATION]: {
+            color: "#c2a907",
+            background: "#f3f5c0b4",
+            text: "Chờ xác nhận",
+        },
     };
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------

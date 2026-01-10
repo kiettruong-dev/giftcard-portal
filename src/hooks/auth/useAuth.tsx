@@ -64,6 +64,30 @@ export const useAuth = () => {
             message.success("Gửi OTP thành công. Vui lòng kiểm tra email!")
         },
     });
+
+    const mutationResendOtp = useMutation({
+        mutationFn: (data: { email: string }) => {
+            return  authApi.resendOtp(data)
+        },
+        onError: (error: any) => {
+            const errMessage = error?.response?.data?.error?.message
+            const codeErrorOtp = error?.response?.data?.error?.code
+            const join = typeof errMessage === "object" ? errMessage?.join(", ") : errMessage
+            if( codeErrorOtp === 9000 ) {
+                const iat = localStorage.getItem(EXPIREAT_KEY)
+                const seconds = dayjs(iat ?? dayjs().add(1, "minutes")).diff(dayjs(),"seconds")
+                message.error(`Bạn có thể yêu cầu xác thực sau ${seconds + 1} giây!`);
+            } else {
+                message.error(`${t(join)}`);
+            }
+        },
+        onSuccess: () => {
+            const iat = dayjs().add(1, "minutes")
+            localStorage.setItem(EXPIREAT_KEY, iat?.toString())
+            message.success("Gửi OTP thành công. Vui lòng kiểm tra email!")
+        },
+    });
+
     const mutationLogout = useMutation({
         mutationFn: () => authApi.logout(),
         onError: (error: any) => {
@@ -162,6 +186,7 @@ export const useAuth = () => {
         queryDialogPassword,
         handleDialogPassword,
         mutationChangePassword,
-        mutationConfirmPassword
+        mutationConfirmPassword,
+        mutationResendOtp
     };
 };
