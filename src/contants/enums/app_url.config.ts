@@ -12,5 +12,8 @@ export enum APP_URL {
     BALANCE_BANK = "/admin/balance/bank",
     // USER
     USER_LIST = "/admin/user",
-    USER_DETAIL = "/admin/user/:id"
+    USER_DETAIL = "/admin/user/:id",
+    // MERCHANT
+    MERCHANT_LIST = "/admin/merchant",
+    MERCHANT_DETAIL = "/admin/merchant/:id"
 }

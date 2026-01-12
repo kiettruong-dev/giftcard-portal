@@ -31,6 +31,21 @@ const AccountStatus = ({
             background: "#f3f5c0b4",
             text: "Chờ xác nhận",
         },
+        [ACCOUNT_STATUS.APPROVAL]: {
+            color: "#44BC3B",
+            background: "#d9f7be",
+            text: "Đã duyệt",
+        },
+        [ACCOUNT_STATUS.REJECTED]: {
+            color: "#DA2A2A",
+            background: "#DA2A2A1A",
+            text: "Từ chối",
+        },
+        [ACCOUNT_STATUS.PENDING]: {
+            color: "#c2a907",
+            background: "#f3f5c0b4",
+            text: "Chờ xác nhận",
+        },
     };
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------

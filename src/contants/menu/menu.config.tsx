@@ -18,21 +18,29 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
     },
     {
         key: "2",
+        label: t("Merchant"),
+        icon: <LuUsers size={22} />,
+        role: [ACCOUNT_TYPE.ADMIN_ROOT],
+        activeKey: ["2"],
+        url: APP_URL.MERCHANT_LIST
+    },
+    {
+        key: "3",
         label: t("Network & Token"),
         icon: <MdOutlineToken size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
-        activeKey: ["2"],
+        activeKey: ["3"],
         children: [
             {
                 url: APP_URL.MANAGER_NETWORK,
-                activeKey: ["2.1"],
+                activeKey: ["3.1"],
                 label: t("Quản lý Network"),
                 icon: <BiNetworkChart size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],
             },
             {
                 url: APP_URL.MANAGER_TOKEN,
-                activeKey: ["2.2"],
+                activeKey: ["3.2"],
                 label: t("Quản lý Token"),
                 icon: <SiBasicattentiontoken size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],
@@ -40,22 +48,22 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         ],
     },
     {
-        key: "3",
+        key: "4",
         label: t("Quản lý số dư"),
         icon: <MdOutlineAccountBalance size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
-        activeKey: ["3"],
+        activeKey: ["4"],
         children: [
             {
                 url: APP_URL.BALANCE_ONCHAIN,
-                activeKey: ["3.1"],
+                activeKey: ["4.1"],
                 label: t("Số dư On-Chain"),
                 icon: <IoWalletOutline size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],
             },
             {
                 url: APP_URL.BALANCE_BANK,
-                activeKey: ["3.2"],
+                activeKey: ["4.2"],
                 label: t("Số dư ngân hàng"),
                 icon: <MdOutlineAccountBalance size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],

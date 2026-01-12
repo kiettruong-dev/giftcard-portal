@@ -12,6 +12,8 @@ import BalanceOnChainScreen from "@screens/01_Admin/01_Balance/balance_onchain_s
 import ProfileScreen from "@screens/00_Common/04_Profile/profile_screen"
 import UserScreen from "@screens/01_Admin/02_User/user_screen"
 import UserDetail from "@screens/01_Admin/02_User/user_detail"
+import MerchantScreen from "@screens/01_Admin/03_Merchant/merchant_screen";
+import MerchantDetailScreen from "@screens/01_Admin/03_Merchant/merchant_detail_screen";
 // hooks
 // function
 // constants
@@ -76,6 +78,22 @@ export const routerPrivate = createBrowserRouter([
                 element: (
                     <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                         <UserDetail />
+                    </PrivateRoute>
+                ),
+            },
+            {
+                path: APP_URL.MERCHANT_LIST,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <MerchantScreen />
+                    </PrivateRoute>
+                ),
+            },
+            {
+                path: APP_URL.MERCHANT_DETAIL,
+                element: (
+                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                        <MerchantDetailScreen />
                     </PrivateRoute>
                 ),
             },

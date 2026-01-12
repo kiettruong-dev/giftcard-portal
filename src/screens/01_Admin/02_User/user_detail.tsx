@@ -61,7 +61,7 @@ const UserDetail = () => {
                             </Link>
                         ),
                     },
-                    { title: "Nguyễn Văn A" },
+                    { title:  `${data?.firstName} ${data?.lastName}` },
                 ]}
             />
             <UserInfo user={data} isLoading={isLoading} />

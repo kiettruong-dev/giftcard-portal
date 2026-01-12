@@ -11,7 +11,10 @@ export const ACCOUNT_STATUS = {
     ALL: "ALL",
     ACTIVE: "ACTIVE",
     INACTIVE: "INACTIVE",
-    PENDING_VERIFICATION: "PENDING_VERIFICATION"
+    PENDING_VERIFICATION: "PENDING_VERIFICATION",
+    APPROVAL: "APPROVAL",
+    REJECTED: "REJECTED",
+    PENDING: "PENDING"
 } as const
 
 export interface CommonFilterType {
@@ -40,10 +43,16 @@ export const ACCOUNT_METHOD = {
     GOOGLE: "GOOGLE"
 }
 
+export interface SocialType {
+    url: string,
+    type: "facebook"
+}
+
 export type AccountType = keyof typeof ACCOUNT_TYPE
 export type AccountStatusType = keyof typeof ACCOUNT_STATUS
 export type KycStatusType = keyof typeof KYC_STATUS
 export type AccountMethodType = keyof typeof ACCOUNT_METHOD
+export type SocialsType = keyof typeof ACCOUNT_METHOD
 
 
     
