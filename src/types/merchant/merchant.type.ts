@@ -6,7 +6,7 @@ export type MerchantFilterType = CommonFilterType & {
 
 
 export interface MerchantItemType {
-    _id?: string;
+    _id: string;
     businessName?: string;
     code?: string;
     createdAt?: string;

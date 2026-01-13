@@ -9,14 +9,14 @@ import {
     Typography
 } from "antd";
 import { IoCloseCircleOutline } from "react-icons/io5";
+import { useEffect } from "react";
 // components
+import UserForm from "./component/user_form";
 // hooks
 import { useUser } from "@hooks";
 // function
 // constants
 import { FORM } from "@contants";
-import UserForm from "./component/user_form";
-import { useEffect } from "react";
 // styled
 
 const { Title } = Typography;
@@ -80,7 +80,7 @@ const DialogUserStatus = () => {
                 layout='vertical'
                 form={form}
                 requiredMark={false}
-                id={FORM.NETWORK_ADD}
+                id={FORM.USER_STATUS}
             >
                 <Row gutter={[24, 0]}>
                     <Col span={24}>

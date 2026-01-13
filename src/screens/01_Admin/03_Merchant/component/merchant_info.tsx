@@ -101,7 +101,7 @@ const MerchantInfo = ({ merchant, isLoading}: {merchant: MerchantItemType | unde
             <Col xl={8} lg={12} md={12} xs={24}>
                 <ContainerCard>
                     <Title level={4} className="m-0">Thông tin thêm</Title>
-                    <Flex vertical gap={16}>
+                    <Flex vertical gap={6}>
                         <Flex justify="space-between" align="center" wrap>
                             <Text type="secondary">Điều khoản giao dịch</Text>
                             { isLoading ?

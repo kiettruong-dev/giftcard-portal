@@ -24,5 +24,6 @@ export enum API {
     USER_UPDATE_STATUS = "/api/v1/users/:id/status",
     // MERCHANT
     MERCHANT_LIST = "/api/v1/merchants",
-    MERCHANT_DETAIL = "/api/v1/merchants/:id"
+    MERCHANT_DETAIL = "/api/v1/merchants/:id",
+    MERCHANT_UPDATE = "/api/v1/merchants/:id/status"
 }

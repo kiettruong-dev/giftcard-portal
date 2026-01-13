@@ -20,7 +20,7 @@ const Socials = ({ socials }: { socials: SocialType[] | undefined }) => {
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
-    if (!socials) return null;
+    if (!socials || !socials?.length ) return null;
     return (
         <Flex gap={12} align='center'>
             {socials?.map((item, key) => {

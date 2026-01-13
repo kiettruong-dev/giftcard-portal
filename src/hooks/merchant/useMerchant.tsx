@@ -1,11 +1,13 @@
 // outsource
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 // abi
 import { merchantApi } from "@services";
 // type
-import { type MerchantFilterType, type UserFilterType } from "@types";
+import { type MerchantItemType, type MerchantFilterType, type UserFilterType } from "@types";
 // constants
-import { ITEM_PER_PAGE, QUERY_KEY } from "@contants";
+import { type AccountStatusType, ITEM_PER_PAGE, QUERY_KEY } from "@contants";
+import { message } from "antd";
 // hooks
 
 export const useMerchant = () => {
@@ -17,6 +19,7 @@ export const useMerchant = () => {
         search: null,
         status: "ALL",
     }
+    const { t } = useTranslation()
     // -------------------------- STATE -------------------------
     // -------------------------- INIT --------------------------
     const queryUserFilter = useQuery({
@@ -26,10 +29,10 @@ export const useMerchant = () => {
         enabled: false,
     });
 
-    const queryUserDialogStatus = useQuery({
+    const queryDialogStatus = useQuery({
         queryKey: [QUERY_KEY.MERCHANT_DIALOG_STATUS],
         queryFn: () => Promise.resolve(null),
-        initialData: (): any | null => null,
+        initialData: (): MerchantItemType | null => null,
         enabled: false,
     });
     // -------------------------- SET --------------------------- 
@@ -40,7 +43,7 @@ export const useMerchant = () => {
         );
     };
 
-    const handleDialogStatus = (data: any | null ) => {
+    const handleDialogStatus = (data: MerchantItemType | null ) => {
         queryClient.setQueryData(
             [QUERY_KEY.MERCHANT_DIALOG_STATUS],
             data
@@ -70,14 +73,33 @@ export const useMerchant = () => {
         });
     };
 
+    const mutationChangeStatus = useMutation({
+        mutationFn: (data: { id: string, info: { status: AccountStatusType, reason: string } }) => merchantApi.merchantChangeStatus(data),
+        onError: (error: any) => {
+            const errMessage = error?.response?.data?.error?.message;
+            const join =
+                typeof errMessage === "object"
+                    ? errMessage.join(", ")
+                    : errMessage;
+            message.error(t(join));
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: [QUERY_KEY.MERCHANT_DETAIL],
+            });
+            message.success("Thay đổi trạng thái thành công!");
+        },
+    });
+
 
     // -------------------------- MAIN -------------------------- 
     return {
         queryUserFilter,
         handleChangeFilter,
-        queryUserDialogStatus,
+        queryDialogStatus,
         handleDialogStatus,
         useMerchantList,
-        useMerchantDetail
+        useMerchantDetail,
+        mutationChangeStatus
     };
 };

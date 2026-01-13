@@ -6,6 +6,7 @@ import { PiGift } from "react-icons/pi";
 import { useNavigate, useParams } from "react-router-dom";
 // components
 import MerchantInfo from "./component/merchant_info";
+import DialogMerchantStatus from "./dialog/dialog_merchant_status";
 // function
 // constants
 import { APP_URL } from "@contants";
@@ -75,7 +76,7 @@ const MerchantDetailScreen = () => {
                     />
                 </Col>
             </Row>
-            
+            <DialogMerchantStatus />
         </Layout.Content>
     );
 };
