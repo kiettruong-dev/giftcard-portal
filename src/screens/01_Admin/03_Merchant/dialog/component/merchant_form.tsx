@@ -15,7 +15,7 @@ const MerchantForm = ({status}:{status: AccountStatusType | undefined}) => {
     const optForStatus = {
         [ACCOUNT_STATUS.PENDING]: [
             { label: "Chờ xác nhận", value: ACCOUNT_STATUS.PENDING, disabled: true },
-            { label: "Xác nhận", value: ACCOUNT_STATUS.APPROVAL },
+            { label: "Phê duyệt", value: ACCOUNT_STATUS.APPROVAL },
             { label: "Từ chối", value: ACCOUNT_STATUS.REJECTED }
         ],
         [ACCOUNT_STATUS.APPROVAL]: [
