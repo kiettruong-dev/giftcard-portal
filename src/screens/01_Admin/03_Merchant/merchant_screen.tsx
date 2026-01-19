@@ -1,8 +1,8 @@
 // outsource
 import { Col, Layout, Row, Typography } from "antd";
+// components
 import MerchantFilter from "./component/merchant_filter";
 import MerchantList from "./component/merchant_list";
-// components
 // hooks
 // function
 // constants

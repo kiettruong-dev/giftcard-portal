@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 // abi
 import { userApi } from "@services";
 // type
-import { type UserItemType, type UserFilterType } from "@types";
+import { type UserBankFilterType, type UserFilterType, type UserItemType } from "@types";
 // constants
-import { type AccountStatusType, ITEM_PER_PAGE, QUERY_KEY } from "@contants";
+import { ITEM_PER_PAGE, QUERY_KEY, type AccountStatusType, type CommonFilterType } from "@contants";
 import { message } from "antd";
 import { useTranslation } from "react-i18next";
 // hooks
@@ -21,6 +21,14 @@ export const useUser = () => {
         kycStatus: "ALL",
         method: "ALL",
     }
+
+    const initBankFilter:UserBankFilterType = {
+        page: 1,
+        pageSize: ITEM_PER_PAGE,
+        search: null,
+        status: "ALL",
+    }
+
     const { t } = useTranslation()
     // -------------------------- STATE -------------------------
     // -------------------------- INIT --------------------------
@@ -28,6 +36,13 @@ export const useUser = () => {
         queryKey: [QUERY_KEY.USER_FILTER],
         queryFn: () => Promise.resolve(initFilter),
         initialData: (): UserFilterType => initFilter,
+        enabled: false,
+    });
+
+    const queryUserBankFilter = useQuery({
+        queryKey: [QUERY_KEY.USER_BANK_FILTER_TYPE],
+        queryFn: () => Promise.resolve(initBankFilter),
+        initialData: (): UserBankFilterType => initFilter,
         enabled: false,
     });
 
@@ -41,6 +56,13 @@ export const useUser = () => {
     const handleChangeFilter = (data: UserFilterType ) => {
         queryClient.setQueryData(
             [QUERY_KEY.USER_FILTER],
+            data
+        );
+    };
+
+    const handleChangeBankFilter = (data: UserBankFilterType ) => {
+        queryClient.setQueryData(
+            [QUERY_KEY.USER_BANK_FILTER_TYPE],
             data
         );
     };
@@ -82,6 +104,17 @@ export const useUser = () => {
         });
     };
 
+    const useUserBankList = (data: { id: string, params: UserBankFilterType}) => {
+        return useQuery({
+            queryKey: [QUERY_KEY.USER_BANK_LIST, data?.id, data?.params],
+            queryFn: async () => {
+                const result = await userApi.userBankList(data);
+                return result;
+            },
+            enabled: !!data?.id
+        });
+    };
+
     const useUserDetail = (id: string) => {
         return useQuery({
             queryKey: [QUERY_KEY.USER_DETAIL, id],
@@ -93,6 +126,17 @@ export const useUser = () => {
         });
     };
 
+    const useUserBankHistory = (data: { id: string, params: CommonFilterType}) => {
+        return useQuery({
+            queryKey: [QUERY_KEY.USER_BANK_HISTORY, data],
+            queryFn: async () => {
+                const result = await userApi.userBankHistoryList(data);
+                return result;
+            },
+            enabled: !!data?.id
+        });
+    };
+
     // -------------------------- MAIN -------------------------- 
     return {
         queryUserFilter,
@@ -101,6 +145,10 @@ export const useUser = () => {
         handleDialogStatus,
         useUserlist,
         useUserDetail,
-        mutationChangeStatus
+        mutationChangeStatus,
+        queryUserBankFilter,
+        handleChangeBankFilter,
+        useUserBankList,
+        useUserBankHistory
     };
 };

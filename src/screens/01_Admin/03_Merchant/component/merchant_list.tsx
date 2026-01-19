@@ -57,7 +57,10 @@ const MerchantList = () => {
             title: "Email",
             dataIndex: "email",
             key: "email",
-            render:(value: string) => <Text copyable={{text: value}}>{value}</Text>
+            render:(value: string) => {
+                if( !value ) return null
+                return <Text copyable={{text: value}}>{value}</Text>
+            }
         },
         {
             title: "Tên Merchant",

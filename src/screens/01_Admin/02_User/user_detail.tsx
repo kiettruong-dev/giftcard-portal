@@ -4,12 +4,16 @@ import { useNavigate, useParams } from "react-router-dom";
 import { MdOutlineHistory } from "react-icons/md";
 import { PiGift } from "react-icons/pi";
 import { LiaGiftsSolid } from "react-icons/lia";
+import { BsBank } from "react-icons/bs";
 // components
 import UserInfo from "./component/user_info";
 import UserGiftcards from "./component/user_gitftcards";
 import UserEvoucher from "./component/user_evoucher";
 import UserHistoryStatus from "./component/user_history_status";
 import DialogUserStatus from "./dialog/dialog_user_status";
+import UserBank from "./component/user_bank";
+import UserBankHistoryList from "./component/user_bank_history";
+import DialogAuditLog from "../04_System/dialog/dialgo_audit_log";
 // hooks
 import { useUser } from "@hooks";
 // function
@@ -48,6 +52,18 @@ const UserDetail = () => {
             children: <UserHistoryStatus />,
             icon: <MdOutlineHistory size={18} />,
         },
+        {
+            key: "4",
+            label: `Danh sách ngân hàng`,
+            children: <UserBank /> ,
+            icon: <BsBank size={18} />,
+        },
+        {
+            key: "5",
+            label: `Lịch sử thay đổi ngân hàng`,
+            children: <UserBankHistoryList /> ,
+            icon: <MdOutlineHistory size={18} />,
+        },
     ];
     // -------------------------- MAIN --------------------------
     return (
@@ -75,6 +91,7 @@ const UserDetail = () => {
                 </Col>
             </Row>
             <DialogUserStatus />
+            <DialogAuditLog />
         </Layout.Content>
     );
 };

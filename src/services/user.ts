@@ -1,5 +1,5 @@
-import { API, type AccountStatusType } from "@contants"
-import { type UserItemType, type UserFilterType, type UserListItem } from "@types"
+import { API, type AccountStatusType, type CommonFilterType } from "@contants"
+import { type UserBankFilterType, type UserBankHistoryListType, type UserBankListType, type UserFilterType, type UserItemType, type UserListItem } from "@types"
 import { api } from "./config"
 
 const userList = async (data: UserFilterType):Promise<UserListItem> => {
@@ -14,8 +14,18 @@ const userChangeStatus = async (data: { id: string, status: AccountStatusType })
     return (await api.patch(API.USER_UPDATE_STATUS.replace(":id", data?.id), {status: data?.status}))?.data?.data
 }
 
+const userBankList = async (data: { id: string, params: UserBankFilterType}):Promise<UserBankListType> => {
+    return (await api.get(API.USER_BANK_LIST.replace(":id",data?.id), {params: data?.params}))?.data?.data
+}
+
+const userBankHistoryList = async (data: { id: string, params: CommonFilterType}):Promise<UserBankHistoryListType> => {
+    return (await api.get(API.USER_BANK_HISTORY_LIST.replace(":id", data?.id), { params: data?.params}))?.data?.data
+}
+
 export const userApi = {
     userList,
     userDetail,
-    userChangeStatus
+    userChangeStatus,
+    userBankList,
+    userBankHistoryList
 }

@@ -1,12 +1,12 @@
 // outsource
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 // hooks
 // function
 import { useAuth } from "@hooks";
 // constants
 import { APP_URL } from "@contants";
 
-const PublicRoute = ({ children }) => {
+const PublicRoute = () => {
     // -------------------------- VAR ---------------------------
     // -------------------------- STATE -------------------------
     const { queryUserInfo } = useAuth()
@@ -15,7 +15,7 @@ const PublicRoute = ({ children }) => {
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     // -------------------------- MAIN --------------------------
-    return !isLogin ? children : <Navigate to={APP_URL.LOGIN} replace />;
+    return !isLogin ? <Outlet /> : <Navigate to={APP_URL.LOGIN} replace />;
 
 };
 

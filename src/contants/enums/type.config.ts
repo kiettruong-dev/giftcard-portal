@@ -48,11 +48,19 @@ export interface SocialType {
     type: "facebook"
 }
 
+export const ACTION_TYPE = {
+    ALL: "ALL",
+    CREATE: "CREATE",
+    UPDATE: "UPDATE",
+    DELETE: "DELETE"
+} as const
+
 export type AccountType = keyof typeof ACCOUNT_TYPE
 export type AccountStatusType = keyof typeof ACCOUNT_STATUS
 export type KycStatusType = keyof typeof KYC_STATUS
 export type AccountMethodType = keyof typeof ACCOUNT_METHOD
 export type SocialsType = keyof typeof ACCOUNT_METHOD
+export type ActionType = keyof typeof ACTION_TYPE
 
 
     

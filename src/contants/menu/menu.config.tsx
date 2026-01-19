@@ -5,6 +5,9 @@ import { SiBasicattentiontoken } from "react-icons/si";
 import { BiNetworkChart } from "react-icons/bi";
 import { IoWalletOutline } from "react-icons/io5";
 import { LuUsers } from "react-icons/lu";
+import { GrSystem } from "react-icons/gr";
+import { LiaConnectdevelop } from "react-icons/lia";
+import { AiOutlineAudit } from "react-icons/ai";
 import { ACCOUNT_TYPE, APP_URL } from "..";
 
 export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
@@ -19,7 +22,7 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
     {
         key: "2",
         label: t("Merchant"),
-        icon: <LuUsers size={22} />,
+        icon: <LiaConnectdevelop size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
         activeKey: ["2"],
         url: APP_URL.MERCHANT_LIST
@@ -66,6 +69,22 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
                 activeKey: ["4.2"],
                 label: t("Số dư ngân hàng"),
                 icon: <MdOutlineAccountBalance size={22} />,
+                role: [ACCOUNT_TYPE.ADMIN_ROOT],
+            },
+        ],
+    },
+    {
+        key: "5",
+        label: t("Hệ thống"),
+        icon: <GrSystem size={22} />,
+        role: [ACCOUNT_TYPE.ADMIN_ROOT],
+        activeKey: ["5"],
+        children: [
+            {
+                url: APP_URL.AUDIT_LOG,
+                activeKey: ["5.1"],
+                label: t("Audit Log"),
+                icon: <AiOutlineAudit size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],
             },
         ],

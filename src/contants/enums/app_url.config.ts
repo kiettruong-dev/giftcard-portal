@@ -4,6 +4,7 @@ export enum APP_URL {
     NOT_FOUND = "/not-found",
     LOGIN = "/login",
     PROFILE = "/profile",
+    AUDIT_LOG = "/admin/audit-log",
     // NETWORK & TOKEN
     MANAGER_NETWORK = "/admin/manager-network",
     MANAGER_TOKEN = "/admin/manager-token",

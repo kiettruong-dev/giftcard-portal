@@ -8,6 +8,7 @@ export enum API {
     RESEND_OTP = "/api/v1/otp/resend/login",
     AUTH_CHANGE_PASSWORD = "/api/v1/auth/password/request",
     AUTH_COFIRM_PASSWORD = "/api/v1/auth/password/confirm",
+    AUDITLOG = "/api/v1/audit-log",
     // NETWORK & TOKEN
     NETWORK_ADD = "/api/v1/networks",
     NETWORK_LIST = "/api/v1/networks",
@@ -22,6 +23,8 @@ export enum API {
     USER_LIST = "/api/v1/users",
     USER_DETAIL = "/api/v1/users/:id",
     USER_UPDATE_STATUS = "/api/v1/users/:id/status",
+    USER_BANK_LIST = "/api/v1/users/:id/banks",
+    USER_BANK_HISTORY_LIST = "/api/v1/users/:id/banks/histories",
     // MERCHANT
     MERCHANT_LIST = "/api/v1/merchants",
     MERCHANT_DETAIL = "/api/v1/merchants/:id",

@@ -1,16 +1,19 @@
 // outsource
 import { Breadcrumb, Col, Layout, Row, Tabs, Typography } from "antd";
-import { LiaGiftsSolid } from "react-icons/lia";
+import { BsBank } from "react-icons/bs";
 import { MdOutlineHistory } from "react-icons/md";
-import { PiGift } from "react-icons/pi";
 import { useNavigate, useParams } from "react-router-dom";
 // components
 import MerchantInfo from "./component/merchant_info";
 import DialogMerchantStatus from "./dialog/dialog_merchant_status";
+import UserBank from "../02_User/component/user_bank";
+import UserBankHistoryList from "../02_User/component/user_bank_history";
+import DialogAuditLog from "../04_System/dialog/dialgo_audit_log";
+// hooks
+import { useMerchant } from "@hooks";
 // function
 // constants
 import { APP_URL } from "@contants";
-import { useMerchant } from "@hooks";
 // styled
 
 const { Link } = Typography;
@@ -30,24 +33,25 @@ const MerchantDetailScreen = () => {
             key: "1",
             label: `Lịch sử đăng ký Merchant`,
             children: <div>1</div>,
-            icon: <LiaGiftsSolid size={16} />,
+            icon: <MdOutlineHistory size={16} />,
         },
+        
         {
             key: "2",
-            label: `Danh sách ngân hàng`,
-            children: <div>2</div>,
-            icon: <PiGift size={16} />,
-        },
-        {
-            key: "3",
             label: `Lịch sử thay đổi trạng thái`,
             children: <div>3</div>,
             icon: <MdOutlineHistory size={18} />,
         },
         {
+            key: "3",
+            label: `Danh sách ngân hàng`,
+            children: <UserBank userId={data?.userId} />,
+            icon: <BsBank size={16} />,
+        },
+        {
             key: "4",
             label: `Lịch sử thay đổi ngân hàng`,
-            children: <div>4</div>,
+            children: <UserBankHistoryList userId={data?.userId} /> ,
             icon: <MdOutlineHistory size={18} />,
         },
     ];
@@ -77,6 +81,7 @@ const MerchantDetailScreen = () => {
                 </Col>
             </Row>
             <DialogMerchantStatus />
+            <DialogAuditLog />
         </Layout.Content>
     );
 };

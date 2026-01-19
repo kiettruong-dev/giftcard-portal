@@ -14,94 +14,105 @@ import UserScreen from "@screens/01_Admin/02_User/user_screen"
 import UserDetail from "@screens/01_Admin/02_User/user_detail"
 import MerchantScreen from "@screens/01_Admin/03_Merchant/merchant_screen";
 import MerchantDetailScreen from "@screens/01_Admin/03_Merchant/merchant_detail_screen";
+import AuditLogScreen from "@screens/01_Admin/04_System/audit_log"
 // hooks
 // function
 // constants
 import { ACCOUNT_TYPE, APP_URL } from "@contants";
 // styled
 
+export const adminRoutes = [
+    {
+        path: APP_URL.PROFILE,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <ProfileScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.MANAGER_NETWORK,
+        index: true,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <NetworkScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.MANAGER_TOKEN,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <TokenScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.BALANCE_BANK,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <BalanceBankScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.BALANCE_ONCHAIN,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <BalanceOnChainScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.USER_LIST,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <UserScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.USER_DETAIL,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <UserDetail />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.MERCHANT_LIST,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <MerchantScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.MERCHANT_DETAIL,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <MerchantDetailScreen />
+            </PrivateRoute>
+        ),
+    }, 
+    {
+        path: APP_URL.AUDIT_LOG,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <AuditLogScreen />
+            </PrivateRoute>
+        ),
+    },
+];
+
 export const routerPrivate = createBrowserRouter([
     {
         element: <LayoutRoot />,
-        children: [
-            {
-                path: APP_URL.PROFILE,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <ProfileScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.MANAGER_NETWORK,
-                index: true,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <NetworkScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.MANAGER_TOKEN,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <TokenScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.BALANCE_BANK,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <BalanceBankScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.BALANCE_ONCHAIN,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <BalanceOnChainScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.USER_LIST,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <UserScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.USER_DETAIL,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <UserDetail />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.MERCHANT_LIST,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <MerchantScreen />
-                    </PrivateRoute>
-                ),
-            },
-            {
-                path: APP_URL.MERCHANT_DETAIL,
-                element: (
-                    <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
-                        <MerchantDetailScreen />
-                    </PrivateRoute>
-                ),
-            },
-        ],
-        errorElement: <ErrorScreen />, 
-    },  
+        errorElement: <ErrorScreen />,
+        children: adminRoutes,
+    },
     {
         path: "*",
-        element: <NotFoundScreen />,   
+        element: <NotFoundScreen />,
     },
-]); 
+]);
