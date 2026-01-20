@@ -14,6 +14,7 @@ import DialogUserStatus from "./dialog/dialog_user_status";
 import UserBank from "./component/user_bank";
 import UserBankHistoryList from "./component/user_bank_history";
 import DialogAuditLog from "../04_System/dialog/dialgo_audit_log";
+import UserBankHistoryStatus from "./component/user_bank_history_status";
 // hooks
 import { useUser } from "@hooks";
 // function
@@ -42,14 +43,14 @@ const UserDetail = () => {
         },
         {
             key: "2",
-            label: `eVoucher đang sơ hữu`,
+            label: `eVoucher đang sở hữu`,
             children: <UserEvoucher />,
             icon: <PiGift size={16} />,
         },
         {
             key: "3",
             label: `Lịch sử thay đổi trạng thái`,
-            children: <UserHistoryStatus />,
+            children: <UserHistoryStatus type="USER" />,
             icon: <MdOutlineHistory size={18} />,
         },
         {
@@ -60,8 +61,14 @@ const UserDetail = () => {
         },
         {
             key: "5",
-            label: `Lịch sử thay đổi ngân hàng`,
+            label: `Audit Log thông tin ngân hàng`,
             children: <UserBankHistoryList /> ,
+            icon: <MdOutlineHistory size={18} />,
+        },
+        {
+            key: "6",
+            label: `Audit Log trạng thái ngân hàng`,
+            children: <UserBankHistoryStatus /> ,
             icon: <MdOutlineHistory size={18} />,
         },
     ];

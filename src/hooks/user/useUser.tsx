@@ -137,6 +137,28 @@ export const useUser = () => {
         });
     };
 
+    const useChangeStatusHistory = (data: { id: string, params: CommonFilterType, type:string}) => {
+        return useQuery({
+            queryKey: [QUERY_KEY.USER_CHANGE_STATUS_HISTORY, data],
+            queryFn: async () => {
+                const result = await userApi.userChangeStatusHistory(data);
+                return result;
+            },
+            enabled: !!data?.id
+        });
+    };
+
+    const useBankStatusHistory = (data: { id: string, params: CommonFilterType}) => {
+        return useQuery({
+            queryKey: [QUERY_KEY.USER_BANK_STATUS_HISTORY, data],
+            queryFn: async () => {
+                const result = await userApi.userBankStatusHistory(data);
+                return result;
+            },
+            enabled: !!data?.id
+        });
+    };
+
     // -------------------------- MAIN -------------------------- 
     return {
         queryUserFilter,
@@ -149,6 +171,8 @@ export const useUser = () => {
         queryUserBankFilter,
         handleChangeBankFilter,
         useUserBankList,
-        useUserBankHistory
+        useUserBankHistory,
+        useChangeStatusHistory,
+        useBankStatusHistory
     };
 };

@@ -1,5 +1,5 @@
 import { API, type AccountStatusType, type CommonFilterType } from "@contants"
-import { type UserBankFilterType, type UserBankHistoryListType, type UserBankListType, type UserFilterType, type UserItemType, type UserListItem } from "@types"
+import { type UserChangeStatusHistoryListType, type UserBankFilterType, type UserBankHistoryListType, type UserBankListType, type UserFilterType, type UserItemType, type UserListItem } from "@types"
 import { api } from "./config"
 
 const userList = async (data: UserFilterType):Promise<UserListItem> => {
@@ -22,10 +22,25 @@ const userBankHistoryList = async (data: { id: string, params: CommonFilterType}
     return (await api.get(API.USER_BANK_HISTORY_LIST.replace(":id", data?.id), { params: data?.params}))?.data?.data
 }
 
+const userChangeStatusHistory = async (data: { id: string, params: CommonFilterType, type: string}):Promise<UserChangeStatusHistoryListType> => {
+    if(data.type === "USER") {
+        return (await api.get(API.USER_CHANGE_STATUS.replace(":entityId", data?.id), { params: data?.params}))?.data?.data
+    } else {
+        return (await api.get(API.MERCHANT_CHANGE_STATUS.replace(":entityId", data?.id), { params: data?.params}))?.data?.data
+    }
+    
+}
+
+const userBankStatusHistory = async (data: { id: string, params: CommonFilterType }):Promise<UserChangeStatusHistoryListType> => {
+    return (await api.get(API.USER_BANK_HISTORY_STATUS.replace(":entityId", data?.id), { params: data?.params}))?.data?.data
+}
+
 export const userApi = {
     userList,
     userDetail,
     userChangeStatus,
     userBankList,
-    userBankHistoryList
+    userBankHistoryList,
+    userChangeStatusHistory,
+    userBankStatusHistory
 }

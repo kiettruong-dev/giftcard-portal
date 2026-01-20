@@ -76,3 +76,25 @@ export interface UserBankHistoryListType {
     histories: AuditLogItemType[],
     paginate: PaginationType
 }
+
+export interface UserChangeStatusHistoryItemType {
+    _id: string;
+    createdAt: string;
+    entityId: string;
+    entityType: string;
+    fromStatus: AccountStatusType;
+    performedBy: {
+        email: string;
+        roles: AccountType[];
+        userId: string;
+    };
+    reason: string;
+    toStatus: AccountStatusType;
+    updatedAt: string;
+    [property: string]: any;
+}
+
+export interface UserChangeStatusHistoryListType {
+    histories: UserChangeStatusHistoryItemType[],
+    paginate: PaginationType
+}

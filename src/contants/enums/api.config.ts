@@ -25,8 +25,11 @@ export enum API {
     USER_UPDATE_STATUS = "/api/v1/users/:id/status",
     USER_BANK_LIST = "/api/v1/users/:id/banks",
     USER_BANK_HISTORY_LIST = "/api/v1/users/:id/banks/histories",
+    USER_CHANGE_STATUS = "/api/v1/status-history/user/:entityId",
+    USER_BANK_HISTORY_STATUS = "/api/v1/status-history/banks/user/:entityId",
     // MERCHANT
     MERCHANT_LIST = "/api/v1/merchants",
     MERCHANT_DETAIL = "/api/v1/merchants/:id",
-    MERCHANT_UPDATE = "/api/v1/merchants/:id/status"
+    MERCHANT_UPDATE = "/api/v1/merchants/:id/status",
+    MERCHANT_CHANGE_STATUS = "/api/v1/status-history/merchant/:entityId",
 }
