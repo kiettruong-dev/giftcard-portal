@@ -2,13 +2,13 @@
 
 ## Technology Stack
 
-* **Frontend Framework:** React
-* **Language:** TypeScript
-* **UI Library:** Ant Design
-* **State Management:** React Query
-* **Routing:** React Router
-* **Build Tool:** Vite
-* **Package Manager:** npm / yarn
+- **Frontend Framework:** React
+- **Language:** TypeScript
+- **UI Library:** Ant Design
+- **State Management:** React Query
+- **Routing:** React Router
+- **Build Tool:** Vite
+- **Package Manager:** npm / yarn
 
 ---
 
@@ -48,6 +48,7 @@ VITE_BASE_ACCESS_KEY        # String is 16 characters
 VITE_BASE_SECRET            # String is 16 characters
 VITE_BASE_POSITION_SECRET   # Numbers greater than 0
 ```
+
 ---
 
 ## Installation & Local Development
@@ -80,7 +81,22 @@ npm run preview
 
 Deployment can be done via:
 
-* Static hosting (Nginx, CDN)
-* Containerized deployment (Docker)
+- Static hosting (Nginx, CDN)
+- Containerized deployment (Docker)
 
 ---
+
+## Template
+
+// outsource
+// components
+// hooks
+// function
+// constants
+// styled
+// -------------------------- VAR ---------------------------
+// -------------------------- STATE -------------------------
+// -------------------------- FUNCTION ----------------------
+// -------------------------- EFFECT ------------------------
+// -------------------------- RENDER ------------------------
+// -------------------------- MAIN --------------------------

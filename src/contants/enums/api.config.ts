@@ -1,5 +1,5 @@
 export enum API {
-    // AUTH 
+    // AUTH
     LOGIN = "/api/v1/auth/admin/login",
     LOGOUT = "/api/v1/auth/logout",
     PROFILE = "/api/v1/auth/admin/profile",
@@ -32,4 +32,7 @@ export enum API {
     MERCHANT_DETAIL = "/api/v1/merchants/:id",
     MERCHANT_UPDATE = "/api/v1/merchants/:id/status",
     MERCHANT_CHANGE_STATUS = "/api/v1/status-history/merchant/:entityId",
+    // FEE
+    FEE = "/api/v1/fee",
+    FEE_DETAIL = "/api/v1/fee/:id",
 }

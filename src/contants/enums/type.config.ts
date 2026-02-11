@@ -1,11 +1,10 @@
-
 export const ACCOUNT_TYPE = {
     ADMIN_ROOT: "ADMIN_ROOT",
-    ADMIN: 'ADMIN',
-    MERCHANT: 'MERCHANT',
-    STAFF_SYSTEM: 'STAFF_SYSTEM',
-    STAFF_MERCHANT: 'STAFF_MERCHANT',
-} as const
+    ADMIN: "ADMIN",
+    MERCHANT: "MERCHANT",
+    STAFF_SYSTEM: "STAFF_SYSTEM",
+    STAFF_MERCHANT: "STAFF_MERCHANT",
+} as const;
 
 export const ACCOUNT_STATUS = {
     ALL: "ALL",
@@ -14,53 +13,60 @@ export const ACCOUNT_STATUS = {
     PENDING_VERIFICATION: "PENDING_VERIFICATION",
     APPROVAL: "APPROVAL",
     REJECTED: "REJECTED",
-    PENDING: "PENDING"
-} as const
+    PENDING: "PENDING",
+} as const;
 
 export interface CommonFilterType {
-    page: number,
-    pageSize: number,
-    search?: string | null
+    page: number;
+    pageSize: number;
+    search?: string | null;
 }
 
 export interface PaginationType {
-    page: number,
-    pageSize: number,
-    total: number
+    page: number;
+    pageSize: number;
+    total: number;
 }
 
 export const KYC_STATUS = {
     ALL: "ALL",
-    NOT_SUBMITTED: 'NOT_SUBMITTED',
-    PENDING: 'PENDING',
-    VERIFIED: 'VERIFIED',
-    REJECTED: 'REJECTED',
-} as const 
+    NOT_SUBMITTED: "NOT_SUBMITTED",
+    PENDING: "PENDING",
+    VERIFIED: "VERIFIED",
+    REJECTED: "REJECTED",
+} as const;
 
 export const ACCOUNT_METHOD = {
     ALL: "ALL",
     MANUAL: "MANUAL",
-    GOOGLE: "GOOGLE"
-}
+    GOOGLE: "GOOGLE",
+};
+
+export const SERVICE = {
+    CREATE_VOUCHER: "CREATE_VOUCHER",
+    BUY_VOUCHER: "BUY_VOUCHER",
+    TRANSFER_VOUCHER: "TRANSFER_VOUCHER",
+    REDEEM_VOUCHER_TO_TOKEN: "REDEEM_VOUCHER_TO_TOKEN",
+    REDEEM_VOUCHER_TO_FIAT: "REDEEM_VOUCHER_TO_FIAT",
+    REDEEM_VOUCHER_TO_URBOX: "REDEEM_VOUCHER_TO_URBOX",
+} as const;
 
 export interface SocialType {
-    url: string,
-    type: "facebook"
+    url: string;
+    type: "facebook";
 }
 
 export const ACTION_TYPE = {
     ALL: "ALL",
     CREATE: "CREATE",
     UPDATE: "UPDATE",
-    DELETE: "DELETE"
-} as const
+    DELETE: "DELETE",
+} as const;
 
-export type AccountType = keyof typeof ACCOUNT_TYPE
-export type AccountStatusType = keyof typeof ACCOUNT_STATUS
-export type KycStatusType = keyof typeof KYC_STATUS
-export type AccountMethodType = keyof typeof ACCOUNT_METHOD
-export type SocialsType = keyof typeof ACCOUNT_METHOD
-export type ActionType = keyof typeof ACTION_TYPE
-
-
-    
+export type AccountType = keyof typeof ACCOUNT_TYPE;
+export type AccountStatusType = keyof typeof ACCOUNT_STATUS;
+export type KycStatusType = keyof typeof KYC_STATUS;
+export type AccountMethodType = keyof typeof ACCOUNT_METHOD;
+export type SocialsType = keyof typeof ACCOUNT_METHOD;
+export type ActionType = keyof typeof ACTION_TYPE;
+export type ServiceType = keyof typeof SERVICE;

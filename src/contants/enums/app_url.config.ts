@@ -1,4 +1,3 @@
-
 export enum APP_URL {
     HOME = "/",
     NOT_FOUND = "/not-found",
@@ -16,5 +15,7 @@ export enum APP_URL {
     USER_DETAIL = "/admin/user/:id",
     // MERCHANT
     MERCHANT_LIST = "/admin/merchant",
-    MERCHANT_DETAIL = "/admin/merchant/:id"
+    MERCHANT_DETAIL = "/admin/merchant/:id",
+    // FEE
+    FEE_LIST = "/admin/fee",
 }
