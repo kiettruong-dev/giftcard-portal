@@ -1,4 +1,3 @@
-
 export enum FORM {
     LOGIN = "LOGIN",
     CHANGE_PASSWORD = "CHANGE_PASSWORD",
@@ -12,5 +11,7 @@ export enum FORM {
     // USER
     USER_STATUS = "USER_STATUS",
     // MERCHANT
-    MERCHANT_STATUS = "MERCHANT_STATUS"
+    MERCHANT_STATUS = "MERCHANT_STATUS",
+    // FEE
+    FEE_ADD = "FEE_ADD",
 }

@@ -1,11 +1,10 @@
-
-import { type LanguageMenuType, type MenuItemType } from '@types';
-import { MdOutlineToken , MdOutlineAccountBalance } from "react-icons/md";
+import { type LanguageMenuType, type MenuItemType } from "@types";
+import { MdOutlineToken, MdOutlineAccountBalance } from "react-icons/md";
 import { SiBasicattentiontoken } from "react-icons/si";
 import { BiNetworkChart } from "react-icons/bi";
 import { IoWalletOutline } from "react-icons/io5";
 import { LuUsers } from "react-icons/lu";
-import { GrSystem } from "react-icons/gr";
+import { GrMoney, GrSystem } from "react-icons/gr";
 import { LiaConnectdevelop } from "react-icons/lia";
 import { AiOutlineAudit } from "react-icons/ai";
 import { ACCOUNT_TYPE, APP_URL } from "..";
@@ -17,7 +16,7 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         icon: <LuUsers size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
         activeKey: ["1"],
-        url: APP_URL.USER_LIST
+        url: APP_URL.USER_LIST,
     },
     {
         key: "2",
@@ -25,7 +24,7 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         icon: <LiaConnectdevelop size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
         activeKey: ["2"],
-        url: APP_URL.MERCHANT_LIST
+        url: APP_URL.MERCHANT_LIST,
     },
     {
         key: "3",
@@ -89,15 +88,23 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
             },
         ],
     },
+    {
+        key: "6",
+        label: t("Quản lý phí"),
+        icon: <GrMoney size={22} />,
+        role: [ACCOUNT_TYPE.ADMIN_ROOT],
+        activeKey: ["6"],
+        url: APP_URL.FEE_LIST,
+    },
 ];
 
-export const LANGUAGE:Record<string, LanguageMenuType> = { 
+export const LANGUAGE: Record<string, LanguageMenuType> = {
     vi: {
         value: "vi",
-        label: "Vietnamese"
+        label: "Vietnamese",
     },
     en: {
         value: "en",
-        label: "English"
-    }
-}
+        label: "English",
+    },
+};

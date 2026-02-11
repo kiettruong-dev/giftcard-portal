@@ -7,18 +7,19 @@ import NotFoundScreen from "@screens/00_Common/02_Not_Found/not_found_screen";
 import PrivateRoute from "./component/router_private";
 import NetworkScreen from "@screens/01_Admin/00_Network_Token/network_sreen";
 import TokenScreen from "@screens/01_Admin/00_Network_Token/token_sreen";
-import BalanceBankScreen from "@screens/01_Admin/01_Balance/balance_bank_screen"
-import BalanceOnChainScreen from "@screens/01_Admin/01_Balance/balance_onchain_screen"
-import ProfileScreen from "@screens/00_Common/04_Profile/profile_screen"
-import UserScreen from "@screens/01_Admin/02_User/user_screen"
-import UserDetail from "@screens/01_Admin/02_User/user_detail"
+import BalanceBankScreen from "@screens/01_Admin/01_Balance/balance_bank_screen";
+import BalanceOnChainScreen from "@screens/01_Admin/01_Balance/balance_onchain_screen";
+import ProfileScreen from "@screens/00_Common/04_Profile/profile_screen";
+import UserScreen from "@screens/01_Admin/02_User/user_screen";
+import UserDetail from "@screens/01_Admin/02_User/user_detail";
 import MerchantScreen from "@screens/01_Admin/03_Merchant/merchant_screen";
 import MerchantDetailScreen from "@screens/01_Admin/03_Merchant/merchant_detail_screen";
-import AuditLogScreen from "@screens/01_Admin/04_System/audit_log"
+import AuditLogScreen from "@screens/01_Admin/04_System/audit_log";
 // hooks
 // function
 // constants
 import { ACCOUNT_TYPE, APP_URL } from "@contants";
+import Fee from "@screens/01_Admin/05_Fee/fee";
 // styled
 
 export const adminRoutes = [
@@ -94,12 +95,20 @@ export const adminRoutes = [
                 <MerchantDetailScreen />
             </PrivateRoute>
         ),
-    }, 
+    },
     {
         path: APP_URL.AUDIT_LOG,
         element: (
             <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                 <AuditLogScreen />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.FEE_LIST,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <Fee />
             </PrivateRoute>
         ),
     },
