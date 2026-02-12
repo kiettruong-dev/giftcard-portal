@@ -4,10 +4,10 @@ export const ContainerTag = styled.div<{
     variant: "text" | "button";
     color: string;
     $background?: string;
-    weight: number | string;
+    weight?: number | string;
 }>`
     color: ${({ color }) => color};
-    font-weight: ${({ weight }) => weight};
+    font-weight: ${({ weight }) => weight || 600};
     font-size: 18px;
     width: fit-content;
     ${(props) =>
