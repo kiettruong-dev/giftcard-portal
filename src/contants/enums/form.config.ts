@@ -14,4 +14,5 @@ export enum FORM {
     MERCHANT_STATUS = "MERCHANT_STATUS",
     // FEE
     FEE_ADD = "FEE_ADD",
+    FEE_EDIT = "FEE_EDIT",
 }

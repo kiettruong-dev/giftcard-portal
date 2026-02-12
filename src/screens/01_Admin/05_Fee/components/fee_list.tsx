@@ -3,6 +3,7 @@
 import {
     Button,
     Flex,
+    Popconfirm,
     Switch,
     Table,
     type TableColumnType,
@@ -28,6 +29,7 @@ const FeeList = () => {
         handleChangeFilter,
         useFeeList,
         handleChangeDialog,
+        mutationChangeStatus,
     } = useFee();
     const { data: filter } = queryFeeFilter;
     // -------------------------- STATE -------------------------
@@ -116,13 +118,25 @@ const FeeList = () => {
             dataIndex: "isActive",
             key: "isActive",
             fixed: "right",
-            render(value: boolean) {
+            render(value: boolean, record) {
                 return (
-                    <Switch
-                        defaultChecked={value}
-                        checkedChildren='Bật'
-                        unCheckedChildren='Tắt'
-                    />
+                    <Popconfirm
+                        title='Bạn có chắc chắn muốn thay đổi trạng thái?'
+                        okText='Đồng ý'
+                        cancelText='Hủy'
+                        onConfirm={() =>
+                            mutationChangeStatus.mutate({
+                                id: record._id,
+                                isActive: !record.isActive,
+                            })
+                        }
+                    >
+                        <Switch
+                            checked={value}
+                            checkedChildren='Bật'
+                            unCheckedChildren='Tắt'
+                        />
+                    </Popconfirm>
                 );
             },
         },

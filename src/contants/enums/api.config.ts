@@ -35,4 +35,5 @@ export enum API {
     // FEE
     FEE = "/api/v1/fee",
     FEE_DETAIL = "/api/v1/fee/:id",
+    FEE_UPDATE = "/api/v1/fee/:id",
 }
