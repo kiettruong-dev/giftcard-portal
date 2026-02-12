@@ -51,6 +51,12 @@ export const SERVICE = {
     REDEEM_VOUCHER_TO_URBOX: "REDEEM_VOUCHER_TO_URBOX",
 } as const;
 
+export const TOKEN = {
+    USDT: "USDT",
+    VNDC: "VNDC",
+    USDC: "USDC",
+} as const;
+
 export interface SocialType {
     url: string;
     type: "facebook";
@@ -70,3 +76,4 @@ export type AccountMethodType = keyof typeof ACCOUNT_METHOD;
 export type SocialsType = keyof typeof ACCOUNT_METHOD;
 export type ActionType = keyof typeof ACTION_TYPE;
 export type ServiceType = keyof typeof SERVICE;
+export type TokenType = keyof typeof TOKEN;

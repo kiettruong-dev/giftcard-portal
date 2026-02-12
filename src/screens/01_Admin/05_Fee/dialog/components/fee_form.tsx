@@ -14,7 +14,7 @@ const FeeForm = () => {
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
-    const optionService = Object.keys(SERVICE).map((key) => ({
+    const optionsService = Object.keys(SERVICE).map((key) => ({
         label: <Service status={key as ServiceType} useColor={false} />,
         value: key,
     }));
@@ -34,7 +34,7 @@ const FeeForm = () => {
                 >
                     <Select
                         size='large'
-                        options={optionService}
+                        options={optionsService}
                         placeholder='Chọn chức năng cần cấu hình'
                     />
                 </Form.Item>

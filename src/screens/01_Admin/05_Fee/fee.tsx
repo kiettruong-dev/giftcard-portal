@@ -5,10 +5,11 @@ import Row from "antd/es/grid/row";
 import Title from "antd/es/typography/Title";
 // components
 import FeeList from "./components/fee_list";
+import FeeFilter from "./components/fee_filter";
 import DialogFeeAdd from "./dialog/dialog_fee_add";
+import DialogFeeEdit from "./dialog/dialog_fee_edit";
 // hooks
 import { useFee } from "@hooks";
-import DialogFeeEdit from "./dialog/dialog_fee_edit";
 // function
 // constants
 // styled
@@ -43,7 +44,9 @@ const Fee = () => {
                         Thêm Cấu Hình
                     </Button>
                 </Flex>
-                <Col span={24}>{/* <FeeFilter /> */}</Col>
+                <Col span={24}>
+                    <FeeFilter />
+                </Col>
                 <Col span={24}>
                     <FeeList />
                 </Col>

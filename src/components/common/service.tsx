@@ -67,6 +67,7 @@ const Service = ({
             color={useColor ? renderStatus.color : "black"}
             $background={renderStatus.background}
             variant={variant}
+            weight={useColor ? 600 : ""}
         >
             {renderStatus.text}
         </ContainerTag>

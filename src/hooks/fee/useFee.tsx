@@ -82,24 +82,46 @@ export const useFee = () => {
         },
     });
 
-    // const mutationChangeStatus = useMutation({
-    //     mutationFn: (data: { id: string; status: AccountStatusType }) =>
-    //         userApi.userChangeStatus(data),
-    //     onError: (error: any) => {
-    //         const errMessage = error?.response?.data?.error?.message;
-    //         const join =
-    //             typeof errMessage === "object"
-    //                 ? errMessage.join(", ")
-    //                 : errMessage;
-    //         message.error(t(join));
-    //     },
-    //     onSuccess: () => {
-    //         queryClient.invalidateQueries({
-    //             queryKey: [QUERY_KEY.USER_DETAIL],
-    //         });
-    //         message.success("Thay đổi trạng thái thành công!");
-    //     },
-    // });
+    const mutationFeeEdit = useMutation({
+        mutationFn: (data: { id: string; info: Partial<FeeAddType> }) =>
+            apiFee.feeEdit(data),
+        onError: (error: any) => {
+            const errMessage = error?.response?.data?.error?.message;
+            const join =
+                typeof errMessage === "object"
+                    ? errMessage.join(", ")
+                    : errMessage;
+            message.error(join);
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: [QUERY_KEY.FEE_LIST],
+            });
+            message.success("Chỉnh sửa phí thành công!");
+        },
+    });
+
+    const mutationChangeStatus = useMutation({
+        mutationFn: (data: { id: string; isActive: boolean }) =>
+            apiFee.feeEdit({ id: data.id, info: { isActive: data.isActive } }),
+        onError: (error: any) => {
+            const errMessage = error?.response?.data?.error?.message;
+            const join =
+                typeof errMessage === "object"
+                    ? errMessage.join(", ")
+                    : errMessage;
+            message.error(join);
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: [QUERY_KEY.FEE_DETAIL],
+            });
+            queryClient.invalidateQueries({
+                queryKey: [QUERY_KEY.FEE_LIST],
+            });
+            message.success("Thay đổi trạng thái thành công!");
+        },
+    });
 
     const useFeeList = (data: FeeFilterType) => {
         return useQuery({
@@ -132,5 +154,7 @@ export const useFee = () => {
         handleChangeDialog,
         queryFeeDialog,
         useFeeDetail,
+        mutationFeeEdit,
+        mutationChangeStatus,
     };
 };

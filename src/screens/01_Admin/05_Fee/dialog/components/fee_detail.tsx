@@ -1,15 +1,14 @@
 // outsource
-// components
-// hooks
-// function
-// constants
-
-import { Service } from "@components";
-import { type ServiceType } from "@contants";
-import { useFee } from "@hooks";
-import { formatNumber } from "@utils";
-import { Button, Col, Divider, Flex, Row, Switch } from "antd";
 import Text from "antd/es/typography/Text";
+import { Button, Col, Divider, Flex, Popconfirm, Row, Switch } from "antd";
+// components
+import { Service } from "@components";
+// hooks
+import { useFee } from "@hooks";
+// function
+import { formatNumber } from "@utils";
+// constants
+import { type ServiceType } from "@contants";
 import { type DetailFeeType } from "src/types/fee/fee.type";
 
 // styled
@@ -21,7 +20,7 @@ const FeeDetail = ({
     setIsEdit: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
     // -------------------------- VAR ---------------------------
-    const { handleChangeDialog } = useFee();
+    const { handleChangeDialog, mutationChangeStatus } = useFee();
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
     // -------------------------- EFFECT ------------------------
@@ -53,11 +52,23 @@ const FeeDetail = ({
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Flex justify='space-between' align='center'>
                     <Text>Trạng thái:</Text>
-                    <Switch
-                        value={data?.isActive}
-                        checkedChildren='Bật'
-                        unCheckedChildren='Tắt'
-                    />
+                    <Popconfirm
+                        title='Bạn có chắc chắn muốn thay đổi trạng thái?'
+                        okText='Đồng ý'
+                        cancelText='Hủy'
+                        onConfirm={() =>
+                            mutationChangeStatus.mutate({
+                                id: data?._id || "",
+                                isActive: !data?.isActive,
+                            })
+                        }
+                    >
+                        <Switch
+                            checked={data?.isActive}
+                            checkedChildren='Bật'
+                            unCheckedChildren='Tắt'
+                        />
+                    </Popconfirm>
                 </Flex>
                 <Divider />
             </Col>
@@ -101,20 +112,29 @@ const FeeDetail = ({
                 </Flex>
                 <Divider />
             </Col>
-
-            <Col xl={12} lg={12} md={12} xs={24}>
-                <Button
-                    danger
-                    className='w-full'
-                    onClick={() => handleChangeDialog(null)}
-                >
-                    Đóng
-                </Button>
-            </Col>
-            <Col xl={12} lg={12} md={12} xs={24}>
-                <Button onClick={() => setIsEdit(true)} className='w-full'>
-                    Chỉnh Sửa
-                </Button>
+            <Col span={24}>
+                <Row gutter={[24, 24]}>
+                    <Col xl={12} lg={12} md={12} sm={12} xs={24}>
+                        <Button
+                            danger
+                            className='w-full'
+                            onClick={() => handleChangeDialog(null)}
+                            size='small'
+                        >
+                            Đóng
+                        </Button>
+                    </Col>
+                    <Col xl={12} lg={12} md={12} sm={12} xs={24}>
+                        <Button
+                            type='primary'
+                            onClick={() => setIsEdit(true)}
+                            className='w-full'
+                            size='small'
+                        >
+                            Chỉnh Sửa
+                        </Button>
+                    </Col>
+                </Row>
             </Col>
         </Row>
     );
