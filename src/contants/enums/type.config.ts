@@ -51,6 +51,13 @@ export const SERVICE = {
     REDEEM_VOUCHER_TO_URBOX: "REDEEM_VOUCHER_TO_URBOX",
 } as const;
 
+export const GROUP_FEATURE = {
+    MARKETPLACE: "MARKETPLACE",
+    VOUCHER: "VOUCHER",
+    USER: "USER",
+    MERCHANT: "MERCHANT",
+} as const;
+
 export const TOKEN = {
     USDT: "USDT",
     VNDC: "VNDC",
@@ -77,3 +84,4 @@ export type SocialsType = keyof typeof ACCOUNT_METHOD;
 export type ActionType = keyof typeof ACTION_TYPE;
 export type ServiceType = keyof typeof SERVICE;
 export type TokenType = keyof typeof TOKEN;
+export type GroupFeatureType = keyof typeof GROUP_FEATURE;

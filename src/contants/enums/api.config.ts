@@ -9,6 +9,8 @@ export enum API {
     AUTH_CHANGE_PASSWORD = "/api/v1/auth/password/request",
     AUTH_COFIRM_PASSWORD = "/api/v1/auth/password/confirm",
     AUDITLOG = "/api/v1/audit-log",
+    FEATURE = "/api/v1/features",
+    FEATURE_STATUS = "/api/v1/features/:id/status",
     // NETWORK & TOKEN
     NETWORK_ADD = "/api/v1/networks",
     NETWORK_LIST = "/api/v1/networks",
