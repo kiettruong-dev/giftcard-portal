@@ -13,7 +13,7 @@ import UserHistoryStatus from "./component/user_history_status";
 import DialogUserStatus from "./dialog/dialog_user_status";
 import UserBank from "./component/user_bank";
 import UserBankHistoryList from "./component/user_bank_history";
-import DialogAuditLog from "../04_System/dialog/dialgo_audit_log";
+import DialogAuditLog from "../04_System/Audit_Log/dialog/dialgo_audit_log";
 import UserBankHistoryStatus from "./component/user_bank_history_status";
 // hooks
 import { useUser } from "@hooks";
@@ -27,11 +27,11 @@ const { Link } = Typography;
 const UserDetail = () => {
     // -------------------------- VAR ---------------------------
     const navigate = useNavigate();
-    const { id } = useParams()
-    const { useUserDetail } = useUser()
+    const { id } = useParams();
+    const { useUserDetail } = useUser();
     // -------------------------- STATE -------------------------
     // -------------------------- FUNCTION ----------------------
-    const { data, isLoading } = useUserDetail(id?.toString() ?? "")
+    const { data, isLoading } = useUserDetail(id?.toString() ?? "");
     // -------------------------- EFFECT ------------------------
     // -------------------------- RENDER ------------------------
     const items = [
@@ -50,25 +50,25 @@ const UserDetail = () => {
         {
             key: "3",
             label: `Lịch sử thay đổi trạng thái`,
-            children: <UserHistoryStatus type="USER" />,
+            children: <UserHistoryStatus type='USER' />,
             icon: <MdOutlineHistory size={18} />,
         },
         {
             key: "4",
             label: `Danh sách ngân hàng`,
-            children: <UserBank /> ,
+            children: <UserBank />,
             icon: <BsBank size={18} />,
         },
         {
             key: "5",
             label: `Audit Log thông tin ngân hàng`,
-            children: <UserBankHistoryList /> ,
+            children: <UserBankHistoryList />,
             icon: <MdOutlineHistory size={18} />,
         },
         {
             key: "6",
             label: `Audit Log trạng thái ngân hàng`,
-            children: <UserBankHistoryStatus /> ,
+            children: <UserBankHistoryStatus />,
             icon: <MdOutlineHistory size={18} />,
         },
     ];
@@ -84,12 +84,12 @@ const UserDetail = () => {
                             </Link>
                         ),
                     },
-                    { title:  `${data?.firstName} ${data?.lastName}` },
+                    { title: `${data?.firstName} ${data?.lastName}` },
                 ]}
             />
             <UserInfo user={data} isLoading={isLoading} />
             <Row className='mt-32 custom-container-page' gutter={[0, 10]}>
-                <Col span={24} className="mt-16">
+                <Col span={24} className='mt-16'>
                     <Tabs
                         defaultActiveKey='1'
                         items={items}

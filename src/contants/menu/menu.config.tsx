@@ -3,7 +3,7 @@ import { MdOutlineToken, MdOutlineAccountBalance } from "react-icons/md";
 import { SiBasicattentiontoken } from "react-icons/si";
 import { BiNetworkChart } from "react-icons/bi";
 import { IoWalletOutline } from "react-icons/io5";
-import { LuUsers } from "react-icons/lu";
+import { LuSettings2, LuUsers } from "react-icons/lu";
 import { GrMoney, GrSystem } from "react-icons/gr";
 import { LiaConnectdevelop } from "react-icons/lia";
 import { AiOutlineAudit } from "react-icons/ai";
@@ -84,6 +84,13 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
                 activeKey: ["5.1"],
                 label: t("Audit Log"),
                 icon: <AiOutlineAudit size={22} />,
+                role: [ACCOUNT_TYPE.ADMIN_ROOT],
+            },
+            {
+                url: APP_URL.FEATURE_LIST,
+                activeKey: ["5.2"],
+                label: t("Tính năng"),
+                icon: <LuSettings2 size={22} />,
                 role: [ACCOUNT_TYPE.ADMIN_ROOT],
             },
         ],

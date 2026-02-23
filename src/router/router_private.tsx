@@ -14,12 +14,13 @@ import UserScreen from "@screens/01_Admin/02_User/user_screen";
 import UserDetail from "@screens/01_Admin/02_User/user_detail";
 import MerchantScreen from "@screens/01_Admin/03_Merchant/merchant_screen";
 import MerchantDetailScreen from "@screens/01_Admin/03_Merchant/merchant_detail_screen";
-import AuditLogScreen from "@screens/01_Admin/04_System/audit_log";
+import AuditLogScreen from "@screens/01_Admin/04_System/Audit_Log/audit_log";
 // hooks
 // function
 // constants
 import { ACCOUNT_TYPE, APP_URL } from "@contants";
 import Fee from "@screens/01_Admin/05_Fee/fee";
+import Feature from "@screens/01_Admin/04_System/Feature/feature";
 // styled
 
 export const adminRoutes = [
@@ -104,11 +105,20 @@ export const adminRoutes = [
             </PrivateRoute>
         ),
     },
+
     {
         path: APP_URL.FEE_LIST,
         element: (
             <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                 <Fee />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.FEATURE_LIST,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <Feature />
             </PrivateRoute>
         ),
     },
