@@ -18,4 +18,6 @@ export enum APP_URL {
     MERCHANT_DETAIL = "/admin/merchant/:id",
     // FEE
     FEE_LIST = "/admin/fee",
+    // FEATURE
+    FEATURE_LIST = "/admin/feature",
 }
