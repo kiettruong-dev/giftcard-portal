@@ -1,13 +1,5 @@
 // outsource
-import {
-    Button,
-    Col,
-    Form,
-    Modal,
-    Popconfirm,
-    Row,
-    Typography
-} from "antd";
+import { Button, Col, Form, Modal, Popconfirm, Row, Typography } from "antd";
 import { IoCloseCircleOutline } from "react-icons/io5";
 // components
 import TokenForm from "./component/token_form";
@@ -22,7 +14,8 @@ const { Title } = Typography;
 
 const DialogTokenAdd = () => {
     // -------------------------- VAR ---------------------------
-    const { queryNetworkTokenDialog, handleChangeDialog, mutationTokenAdd } = useNetworkToken();
+    const { queryNetworkTokenDialog, handleChangeDialog, mutationTokenAdd } =
+        useNetworkToken();
     const { data } = queryNetworkTokenDialog;
     const [form] = Form.useForm();
     // -------------------------- STATE -------------------------
@@ -35,20 +28,21 @@ const DialogTokenAdd = () => {
         form.validateFields()
             .then((response) => {
                 const formData = new FormData();
-                formData.append("chainId", response?.chainId );
-                formData.append("isTestnet", response?.isTestnet );
-                formData.append("tokenAddress", response?.tokenAddress );
+                formData.append("chainId", response?.chainId);
+                formData.append("isTestnet", response?.isTestnet);
+                formData.append("tokenAddress", response?.tokenAddress);
                 formData.append("logo", response?.logo?.originFileObj);
-                formData.append("decimals", response?.decimals );
-                formData.append("symbol", response?.symbol );
-                formData.append("minVoucherAmount", response?.minVoucherAmount );
-                formData.append("walletMinBalance", response?.walletMinBalance );
-                formData.append("walletMaxBalance", response?.walletMaxBalance );
+                formData.append("decimals", response?.decimals);
+                formData.append("symbol", response?.symbol);
+                formData.append("minVoucherAmount", response?.minVoucherAmount);
+                formData.append("maxVoucherAmount", response?.maxVoucherAmount);
+                formData.append("walletMinBalance", response?.walletMinBalance);
+                formData.append("walletMaxBalance", response?.walletMaxBalance);
                 mutationTokenAdd.mutate(formData, {
                     onSuccess: () => {
-                        handleClose()
-                    }
-                })
+                        handleClose();
+                    },
+                });
             })
             .catch((error) => console.log("Can not create new token", error));
     };
@@ -83,7 +77,7 @@ const DialogTokenAdd = () => {
                             danger
                             className='w-full'
                             onClick={handleClose}
-                            size="small"
+                            size='small'
                         >
                             Đóng
                         </Button>
@@ -99,7 +93,7 @@ const DialogTokenAdd = () => {
                             <Button
                                 type='primary'
                                 className='w-full'
-                                size="small"
+                                size='small'
                             >
                                 Thêm mới
                             </Button>

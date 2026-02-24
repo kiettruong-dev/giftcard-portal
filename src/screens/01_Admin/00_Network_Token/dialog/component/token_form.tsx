@@ -11,15 +11,24 @@ import { MAX_NUMBER_DECIMALS } from "@contants";
 import { useNetworkToken } from "@hooks";
 // styled
 
-const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trigger?: number, imgUrl?: string }) => {
+const TokenForm = ({
+    isPageEdit,
+    trigger,
+    imgUrl,
+}: {
+    isPageEdit?: boolean;
+    trigger?: number;
+    imgUrl?: string;
+}) => {
     // -------------------------- VAR ---------------------------
     const { useInfiniteNetwork } = useNetworkToken();
     const form = Form.useFormInstance();
     const decimal = form.getFieldValue("decimal");
-    const precision = !decimal ? 0 :
-        Number(decimal) > MAX_NUMBER_DECIMALS
-            ? MAX_NUMBER_DECIMALS
-            : (Number(decimal) ?? 0);
+    const precision = !decimal
+        ? 0
+        : Number(decimal) > MAX_NUMBER_DECIMALS
+          ? MAX_NUMBER_DECIMALS
+          : (Number(decimal) ?? 0);
     const {
         data: allNetwork,
         fetchNextPage: fetchNextPageForNetwork,
@@ -73,7 +82,7 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
                     <Select
                         className='w-full'
                         size='large'
-                        placeholder="Chọn Network"
+                        placeholder='Chọn Network'
                         options={optNetwork}
                         loading={isLoadingForNetwork}
                         listHeight={150}
@@ -142,6 +151,15 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
+                    label='Testnet'
+                    name='isTestnet'
+                    initialValue={false}
+                >
+                    <Switch size='default' />
+                </Form.Item>
+            </Col>
+            <Col xl={12} lg={12} md={12} xs={24}>
+                <Form.Item
                     label='Mức tối thiểu tạo e-voucher'
                     name='minVoucherAmount'
                     rules={[
@@ -171,12 +189,55 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
+                    label='Mức tối đa tạo e-voucher'
+                    name='maxVoucherAmount'
+                    rules={[
+                        {
+                            required: true,
+                            message: "Mức tối đa tạo e-voucher không được rỗng",
+                        },
+                        {
+                            type: "number",
+                            min: 0,
+                            message: "Mức tối đa tạo e-voucher phải lớn hơn 0",
+                        },
+                        {
+                            validator: (_, value) => {
+                                const minVoucherAmount =
+                                    form.getFieldValue("minVoucherAmount");
+                                if (
+                                    typeof minVoucherAmount === "number" &&
+                                    value <= minVoucherAmount
+                                ) {
+                                    return Promise.reject(
+                                        "Mức tối đa tạo e-voucher không nhỏ hơn mức tối thiểu tạo e-voucher"
+                                    );
+                                }
+                                return Promise.resolve();
+                            },
+                        },
+                    ]}
+                >
+                    <InputNumber
+                        placeholder='Nhập số lượng tối đa tạo e-voucher'
+                        controls={false}
+                        size='large'
+                        className='w-full'
+                        formatter={formatterInputNumber}
+                        parser={(value) => parserInputNumber(value, precision)}
+                        precision={precision}
+                    />
+                </Form.Item>
+            </Col>
+            <Col xl={12} lg={12} md={12} xs={24}>
+                <Form.Item
                     label='Mức tối thiểu nắm giữ trong ví'
                     name='walletMinBalance'
                     rules={[
                         {
                             required: true,
-                            message: "Mức tối thiểu nắm giữ trong ví không được rỗng",
+                            message:
+                                "Mức tối thiểu nắm giữ trong ví không được rỗng",
                         },
                         {
                             type: "number",
@@ -199,9 +260,9 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
             </Col>
             <Col xl={12} lg={12} md={12} xs={24}>
                 <Form.Item
-                    label='Mức tối đa nắm giữa trong ví'
+                    label='Mức tối đa nắm giữ trong ví'
                     name='walletMaxBalance'
-                    dependencies={['walletMinBalance']}
+                    dependencies={["walletMinBalance"]}
                     rules={[
                         // {
                         //     required: true,
@@ -215,13 +276,19 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
                         // },
                         {
                             validator: (_, value) => {
-                              const walletMinBalance = form.getFieldValue('walletMinBalance')
-                              if (typeof walletMinBalance === 'number' && value <= walletMinBalance) {
-                                return Promise.reject('Mức tối đa nắm giữ không nhỏ hơn mức tối thiểu nắm giữ')
-                              }
-                              return Promise.resolve()
-                            }
-                        }
+                                const walletMinBalance =
+                                    form.getFieldValue("walletMinBalance");
+                                if (
+                                    typeof walletMinBalance === "number" &&
+                                    value <= walletMinBalance
+                                ) {
+                                    return Promise.reject(
+                                        "Mức tối đa nắm giữ không nhỏ hơn mức tối thiểu nắm giữ"
+                                    );
+                                }
+                                return Promise.resolve();
+                            },
+                        },
                     ]}
                 >
                     <InputNumber
@@ -235,15 +302,7 @@ const TokenForm = ({ isPageEdit, trigger, imgUrl }: { isPageEdit?: boolean, trig
                     />
                 </Form.Item>
             </Col>
-            <Col xl={12} lg={12} md={12} xs={24}>
-                <Form.Item
-                    label='Testnet'
-                    name='isTestnet'
-                    initialValue={false}
-                >
-                    <Switch size='default' />
-                </Form.Item>
-            </Col>
+
             {isPageEdit && (
                 <Col xl={12} lg={12} md={12} xs={24}>
                     <Form.Item label='Trạng thái' name='isActive'>
