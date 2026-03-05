@@ -6,3 +6,4 @@ export * from "./user";
 export * from "./merchant";
 export * from "./system";
 export * from "./fee";
+export * from "./voucher";

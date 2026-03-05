@@ -21,6 +21,7 @@ import AuditLogScreen from "@screens/01_Admin/04_System/Audit_Log/audit_log";
 import { ACCOUNT_TYPE, APP_URL } from "@contants";
 import Fee from "@screens/01_Admin/05_Fee/fee";
 import Feature from "@screens/01_Admin/04_System/Feature/feature";
+import VoucherScreen from "@screens/01_Admin/06_Voucher/voucher_screen";
 // styled
 
 export const adminRoutes = [
@@ -119,6 +120,14 @@ export const adminRoutes = [
         element: (
             <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
                 <Feature />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: APP_URL.VOUCHER_LIST,
+        element: (
+            <PrivateRoute required={[ACCOUNT_TYPE.ADMIN_ROOT]}>
+                <VoucherScreen />
             </PrivateRoute>
         ),
     },

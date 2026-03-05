@@ -5,11 +5,12 @@ export const ContainerTag = styled.div<{
     color: string;
     $background?: string;
     weight?: number | string;
+    $width?: string;
 }>`
     color: ${({ color }) => color};
     font-weight: ${({ weight }) => weight || 600};
     font-size: 18px;
-    width: fit-content;
+    width: ${({ $width }) => $width || "fit-content"};
     ${(props) =>
         props.variant === "button" &&
         css`

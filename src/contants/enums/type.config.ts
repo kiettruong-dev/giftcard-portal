@@ -76,6 +76,21 @@ export const ACTION_TYPE = {
     DELETE: "DELETE",
 } as const;
 
+export const VOUCHER_STATUS = {
+    ALL: "ALL",
+    PENDING: "PENDING",
+    CREATED: "CREATED",
+    EXPIRED: "EXPIRED",
+    SOLD: "SOLD",
+    LISTED: "LISTED",
+    TRANSFERRED: "TRANSFERRED",
+    REDEEMED_TOKEN: "REDEEMED_TOKEN",
+    REDEEMED_URBOX: "REDEEMED_URBOX",
+    CASHED_OUT: "CASHED_OUT",
+    ACTIVE: "ACTIVE",
+    PENDING_PAYMENT: "PENDING_PAYMENT",
+} as const;
+
 export type AccountType = keyof typeof ACCOUNT_TYPE;
 export type AccountStatusType = keyof typeof ACCOUNT_STATUS;
 export type KycStatusType = keyof typeof KYC_STATUS;
@@ -85,3 +100,4 @@ export type ActionType = keyof typeof ACTION_TYPE;
 export type ServiceType = keyof typeof SERVICE;
 export type TokenType = keyof typeof TOKEN;
 export type GroupFeatureType = keyof typeof GROUP_FEATURE;
+export type VoucherStatusType = keyof typeof VOUCHER_STATUS;

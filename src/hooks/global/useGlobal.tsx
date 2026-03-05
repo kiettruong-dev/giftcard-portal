@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 // type
 // constants
 import { QUERY_KEY } from "@contants";
+import { globalApi } from "@services";
 // hooks
 
 export const useGolbal = () => {
@@ -23,26 +24,31 @@ export const useGolbal = () => {
         initialData: (): string[] => ["1"],
         enabled: false,
     });
-    // -------------------------- SET --------------------------- 
+    // -------------------------- SET ---------------------------
     const handleOpenMenu = (isOpen: boolean) => {
-        queryClient.setQueryData(
-            [QUERY_KEY.OPEN_MENU],
-            isOpen
-        );
+        queryClient.setQueryData([QUERY_KEY.OPEN_MENU], isOpen);
     };
     const handleHighLight = (highLight: string[]) => {
-        queryClient.setQueryData(
-            [QUERY_KEY.HIGHLIGHT],
-            highLight
-        );
+        queryClient.setQueryData([QUERY_KEY.HIGHLIGHT], highLight);
     };
 
     // -------------------------- HOOK --------------------------
+
+    const useTokenPrice = () => {
+        return useQuery({
+            queryKey: [QUERY_KEY.TOKEN_PRICE],
+            queryFn: async () => {
+                const result = await globalApi.tokenPrice();
+                return result;
+            },
+        });
+    };
     // -------------------------- MAIN --------------------------
     return {
         queryOpenMenu,
         handleOpenMenu,
         queryHighLight,
         handleHighLight,
+        useTokenPrice,
     };
 };

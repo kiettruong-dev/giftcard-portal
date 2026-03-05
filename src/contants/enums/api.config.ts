@@ -38,4 +38,8 @@ export enum API {
     FEE = "/api/v1/fee",
     FEE_DETAIL = "/api/v1/fee/:id",
     FEE_UPDATE = "/api/v1/fee/:id",
+    // VOUCHER & FEE
+    VOUCHER_VERIFY = "/api/v1/vouchers/payment-verification",
+    VOUCHER_LIST = "/api/v1/vouchers",
+    VOUCHER_LISTING = "/api/v1/marketplaces/listings",
 }

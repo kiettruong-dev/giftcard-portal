@@ -1,0 +1,1 @@
+export { default as VoucherImage } from "./voucher";
