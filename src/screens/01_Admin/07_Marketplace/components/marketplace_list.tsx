@@ -3,17 +3,17 @@
 import { Table, Tooltip, Typography, type TablePaginationConfig } from "antd";
 import dayjs from "dayjs";
 // components
-import { VoucherStatus } from "@components";
+import { MarketplaceStatus } from "@components";
 // hooks
-import { useGolbal, useMarketplace } from "@hooks";
+import { useMarketplace } from "@hooks";
 // function
-import { converPrice, formatNumber, useTruncate } from "@utils";
+import { formatNumber, useTruncate } from "@utils";
 // constants
 import {
     FORMAT_DATE,
+    MARKETPLACE_STATUS,
+    type MarketplaceStatusType,
     PAGE_SIZE_OPTIONS,
-    VOUCHER_STATUS,
-    type VoucherStatusType,
 } from "@contants";
 import { type MarketplaceFilterType, type MarketplaceItemType } from "@types";
 
@@ -21,8 +21,6 @@ const { Text } = Typography;
 
 const MarketplaceList = () => {
     // -------------------------- VAR ---------------------------
-    const { useTokenPrice } = useGolbal();
-    const { data: tokenPrices } = useTokenPrice();
     const { queryFilter, handleChangeFilter, useMarketplaceList } =
         useMarketplace();
     const { data: filter } = queryFilter;
@@ -30,7 +28,8 @@ const MarketplaceList = () => {
     const params: MarketplaceFilterType = {
         ...filter,
         search: filter?.search?.length ? filter?.search : null,
-        status: filter?.status !== VOUCHER_STATUS.ALL ? filter?.status : null,
+        status:
+            filter?.status !== MARKETPLACE_STATUS.ALL ? filter?.status : null,
     };
     // -------------------------- FUNCTION ----------------------
     const handleChangePagination = (pagination: TablePaginationConfig) => {
@@ -63,7 +62,7 @@ const MarketplaceList = () => {
             key: "voucherToken",
             render: (voucherToken: MarketplaceItemType["voucherToken"]) => (
                 <Text strong>
-                    {formatNumber(voucherToken.price, 3, 3)}{" "}
+                    {formatNumber(voucherToken.price, 0, 0)}{" "}
                     {voucherToken.token.symbol}
                 </Text>
             ),
@@ -72,17 +71,8 @@ const MarketplaceList = () => {
             title: "Giá niêm yết",
             dataIndex: "salePrice",
             key: "salePrice",
-            render: (salePrice: number, record: MarketplaceItemType) => (
-                <Text strong>
-                    {formatNumber(
-                        converPrice(
-                            tokenPrices,
-                            salePrice,
-                            record?.voucherToken?.token?.symbol
-                        )
-                    )}{" "}
-                    VND
-                </Text>
+            render: (salePrice: number) => (
+                <Text strong>{formatNumber(salePrice, 0, 0)} VND</Text>
             ),
         },
         {
@@ -91,8 +81,12 @@ const MarketplaceList = () => {
             key: "status",
             fixed: "right" as const,
             width: 200,
-            render: (value: VoucherStatusType) => (
-                <VoucherStatus status={value} variant='button' $width='100%' />
+            render: (value: MarketplaceStatusType) => (
+                <MarketplaceStatus
+                    status={value}
+                    variant='button'
+                    $width='100%'
+                />
             ),
         },
         {

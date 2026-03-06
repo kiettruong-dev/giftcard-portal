@@ -6,10 +6,7 @@ import { FiSearch } from "react-icons/fi";
 import { useDebounce } from "@utils";
 import { useMarketplace } from "@hooks";
 // constants
-import {
-    VOUCHER_STATUS,
-    type VoucherStatusType
-} from "@contants";
+import { MARKETPLACE_STATUS, type MarketplaceStatusType } from "@contants";
 import { type MarketplaceFilterType } from "@types";
 
 const MarketplaceFilter = () => {
@@ -17,15 +14,34 @@ const MarketplaceFilter = () => {
     const { queryFilter, handleChangeFilter } = useMarketplace();
     const { data: filter } = queryFilter;
     const optForStatus = [
-        { label: "Tất cả", value: VOUCHER_STATUS.ALL },
-        { label: "Khả dụng", value: VOUCHER_STATUS.CREATED },
-        { label: "Chờ kích hoạt", value: VOUCHER_STATUS.PENDING },
-        { label: "Đang niêm yết", value: VOUCHER_STATUS.LISTED },
-        { label: "Hết hạn", value: VOUCHER_STATUS.EXPIRED },
-        { label: "Đã chuyển nhượng", value: VOUCHER_STATUS.TRANSFERRED },
-        { label: "Đã đổi token", value: VOUCHER_STATUS.REDEEMED_TOKEN },
-        { label: "Đã đổi voucher", value: VOUCHER_STATUS.REDEEMED_URBOX },
-        { label: "Đã quy đổi", value: VOUCHER_STATUS.CASHED_OUT },
+        {
+            label: "Tất cả",
+            value: MARKETPLACE_STATUS.ALL,
+        },
+        {
+            label: "Đang niêm yết",
+            value: MARKETPLACE_STATUS.ACTIVE,
+        },
+        {
+            label: "Ngừng niêm yết",
+            value: MARKETPLACE_STATUS.INACTIVE,
+        },
+        {
+            label: "Đã bán",
+            value: MARKETPLACE_STATUS.SOLD,
+        },
+        {
+            label: "Đang chờ thanh toán",
+            value: MARKETPLACE_STATUS.PENDING_PAYMENT,
+        },
+        {
+            label: "Tạm dừng bởi Merchant",
+            value: MARKETPLACE_STATUS.PAUSED_BY_MERCHANT,
+        },
+        {
+            label: "Tạm dừng bởi Hệ thống",
+            value: MARKETPLACE_STATUS.PAUSED_BY_SYSTEM,
+        },
     ];
     // -------------------------- STATE -------------------------
     const [query, setQuery] = useState("");
@@ -37,7 +53,7 @@ const MarketplaceFilter = () => {
         setQuery(e?.target?.value ?? "");
     };
 
-    const onChangeStatus = (value: VoucherStatusType) => {
+    const onChangeStatus = (value: MarketplaceStatusType) => {
         const data: MarketplaceFilterType = {
             ...filter,
             status: value,

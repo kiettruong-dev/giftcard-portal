@@ -93,6 +93,7 @@ export const VOUCHER_STATUS = {
 } as const;
 
 export const MARKETPLACE_STATUS = {
+    ALL: "ALL",
     ACTIVE: "ACTIVE",
     INACTIVE: "INACTIVE",
     SOLD: "SOLD",

@@ -21,12 +21,12 @@ const MarketplaceStatus = ({
         [MARKETPLACE_STATUS.ACTIVE]: {
             color: "#44BC3B",
             background: "#d9f7be",
-            text: "Đang hoạt động",
+            text: "Đang niêm yết",
         },
         [MARKETPLACE_STATUS.INACTIVE]: {
             color: "#DA2A2A",
             background: "#DA2A2A1A",
-            text: "Không hoạt động",
+            text: "Ngừng niêm yết",
         },
         [MARKETPLACE_STATUS.SOLD]: {
             color: "#000",

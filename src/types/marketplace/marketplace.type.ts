@@ -1,10 +1,10 @@
 import { type CommonFilterType, type PaginationType } from "@contants";
-import { type VoucherStatusType } from "./../../contants/enums/type.config";
+import { type MarketplaceStatusType } from "./../../contants/enums/type.config";
 import { type TokenItemType } from "../network_token/network_token.type";
 import { type ChainItemType } from "../global/global.type";
 
 export type MarketplaceFilterType = CommonFilterType & {
-    status?: VoucherStatusType | null;
+    status?: MarketplaceStatusType | null;
 };
 
 export interface MarketplaceItemType {
@@ -16,7 +16,7 @@ export interface MarketplaceItemType {
         chain: ChainItemType;
         price: number;
     };
-    status: VoucherStatusType;
+    status: MarketplaceStatusType;
     salePrice: number;
     merchant: {
         _id: string;
