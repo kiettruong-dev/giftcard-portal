@@ -1,7 +1,7 @@
 // outsource
 import dayjs from "dayjs";
 import { useMarketplace } from "@hooks";
-import { VoucherStatus } from "@components";
+import { MarketplaceStatus } from "@components";
 import { FORMAT_DATE } from "@contants";
 import { formatNumber, useTruncate } from "@utils";
 import { Col, Flex, Image, Modal, Row, Tooltip, Typography } from "antd";
@@ -50,20 +50,9 @@ const DialogMarketplaceDetail = () => {
 
                 <Col xl={12} lg={12} md={12} xs={24}>
                     <Flex justify='space-between' align='center'>
-                        <Text>Code</Text>
-                        <Tooltip title={itemData?.code}>
-                            <Text strong copyable={{ text: itemData?.code }}>
-                                {useTruncate(itemData?.code, 3, 3)}
-                            </Text>
-                        </Tooltip>
-                    </Flex>
-                </Col>
-
-                <Col xl={12} lg={12} md={12} xs={24}>
-                    <Flex justify='space-between' align='center'>
                         <Text>Trạng thái</Text>
                         {itemData?.status ? (
-                            <VoucherStatus
+                            <MarketplaceStatus
                                 status={itemData?.status}
                                 variant='button'
                             />
@@ -77,8 +66,8 @@ const DialogMarketplaceDetail = () => {
                     <Flex justify='space-between' align='center'>
                         <Text>Mệnh giá</Text>
                         <Text strong>
-                            {itemData?.price
-                                ? `${formatNumber(itemData?.price)} ${itemData?.token?.symbol || ""}`
+                            {itemData?.voucherToken.price
+                                ? `${formatNumber(itemData?.voucherToken.price, 0, 0)} ${itemData?.voucherToken.token.symbol || ""}`
                                 : "-"}
                         </Text>
                     </Flex>
@@ -89,7 +78,7 @@ const DialogMarketplaceDetail = () => {
                         <Text>Giá niêm yết</Text>
                         <Text strong>
                             {itemData?.salePrice
-                                ? `${formatNumber(itemData?.salePrice)} ${itemData?.token?.symbol || ""}`
+                                ? `${formatNumber(itemData?.salePrice, 0, 0)} VND`
                                 : "-"}
                         </Text>
                     </Flex>
@@ -99,15 +88,17 @@ const DialogMarketplaceDetail = () => {
                     <Flex justify='space-between' align='center'>
                         <Text>Token</Text>
                         <Flex align='center' gap={6}>
-                            {itemData?.token && (
+                            {itemData?.voucherToken?.token && (
                                 <Image
                                     width={24}
                                     preview={false}
                                     alt='token'
-                                    src={itemData?.token?.logoUrl}
+                                    src={itemData?.voucherToken?.token?.logoUrl}
                                 />
                             )}
-                            <Text>{itemData?.token?.symbol || "-"}</Text>
+                            <Text>
+                                {itemData?.voucherToken?.token?.symbol || "-"}
+                            </Text>
                         </Flex>
                     </Flex>
                 </Col>
@@ -116,15 +107,18 @@ const DialogMarketplaceDetail = () => {
                     <Flex justify='space-between' align='center'>
                         <Text>Chain</Text>
                         <Flex align='center' gap={6}>
-                            {itemData?.chain && (
+                            {itemData?.voucherToken?.chain && (
                                 <Image
                                     width={24}
                                     preview={false}
                                     alt='chain'
-                                    src={itemData?.chain?.logoUrl}
+                                    src={itemData?.voucherToken?.chain?.logoUrl}
                                 />
                             )}
-                            <Text>{itemData?.chain?.chainName || "-"}</Text>
+                            <Text>
+                                {itemData?.voucherToken?.chain?.chainName ||
+                                    "-"}
+                            </Text>
                         </Flex>
                     </Flex>
                 </Col>
@@ -150,12 +144,12 @@ const DialogMarketplaceDetail = () => {
                     </Flex>
                 </Col>
 
-                <Col xl={12} lg={12} md={12} xs={24}>
+                {/* <Col xl={12} lg={12} md={12} xs={24}>
                     <Flex justify='space-between' align='center'>
                         <Text>Người bán</Text>
                         <Text strong>{itemData?.seller?.email || "-"}</Text>
                     </Flex>
-                </Col>
+                </Col> */}
 
                 <Col xl={12} lg={12} md={12} xs={24}>
                     <Flex justify='space-between' align='center'>

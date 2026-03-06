@@ -1,6 +1,12 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 // outsource
-import { Table, Tooltip, Typography, type TablePaginationConfig } from "antd";
+import {
+    Button,
+    Table,
+    Tooltip,
+    Typography,
+    type TablePaginationConfig,
+} from "antd";
 import dayjs from "dayjs";
 // components
 import { MarketplaceStatus } from "@components";
@@ -16,13 +22,18 @@ import {
     PAGE_SIZE_OPTIONS,
 } from "@contants";
 import { type MarketplaceFilterType, type MarketplaceItemType } from "@types";
+import { FaRegEdit } from "react-icons/fa";
 
 const { Text } = Typography;
 
 const MarketplaceList = () => {
     // -------------------------- VAR ---------------------------
-    const { queryFilter, handleChangeFilter, useMarketplaceList } =
-        useMarketplace();
+    const {
+        queryFilter,
+        handleChangeFilter,
+        useMarketplaceList,
+        handleDialogDetail,
+    } = useMarketplace();
     const { data: filter } = queryFilter;
     // -------------------------- STATE -------------------------
     const params: MarketplaceFilterType = {
@@ -111,6 +122,28 @@ const MarketplaceList = () => {
             render: (value: string) => (
                 <Text>{dayjs(value).format(FORMAT_DATE)}</Text>
             ),
+        },
+        {
+            title: "",
+            dataIndex: "",
+            key: "",
+            fixed: "right" as const,
+            render: (_, record: MarketplaceItemType) => {
+                return (
+                    <Tooltip title='Xem chi tiết'>
+                        <Button
+                            onClick={() =>
+                                handleDialogDetail({
+                                    type: "MARKETPLACE",
+                                    data: record,
+                                })
+                            }
+                            type='text'
+                            icon={<FaRegEdit size={18} />}
+                        />
+                    </Tooltip>
+                );
+            },
         },
     ];
     // -------------------------- MAIN --------------------------
