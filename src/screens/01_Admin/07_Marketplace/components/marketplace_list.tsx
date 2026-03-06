@@ -1,11 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 // outsource
-import {
-    Table,
-    Tooltip,
-    Typography,
-    type TablePaginationConfig,
-} from "antd";
+import { Table, Tooltip, Typography, type TablePaginationConfig } from "antd";
 import dayjs from "dayjs";
 // components
 import { VoucherStatus } from "@components";
@@ -28,11 +23,8 @@ const MarketplaceList = () => {
     // -------------------------- VAR ---------------------------
     const { useTokenPrice } = useGolbal();
     const { data: tokenPrices } = useTokenPrice();
-    const {
-        queryFilter,
-        handleChangeFilter,
-        useMarketplaceList,
-    } = useMarketplace();
+    const { queryFilter, handleChangeFilter, useMarketplaceList } =
+        useMarketplace();
     const { data: filter } = queryFilter;
     // -------------------------- STATE -------------------------
     const params: MarketplaceFilterType = {
@@ -55,8 +47,8 @@ const MarketplaceList = () => {
     const columns = [
         {
             title: "Code",
-            dataIndex: "code",
-            key: "code",
+            dataIndex: "_id",
+            key: "_id",
             render: (value: string) => (
                 <Tooltip title={value}>
                     <Text copyable={{ text: value }} strong>
@@ -67,27 +59,29 @@ const MarketplaceList = () => {
         },
         {
             title: "Mệnh giá",
-            dataIndex: "",
-            key: "",
-            render: (_: unknown, record: MarketplaceItemType) => (
+            dataIndex: "voucherToken",
+            key: "voucherToken",
+            render: (voucherToken: MarketplaceItemType["voucherToken"]) => (
                 <Text strong>
-                    {formatNumber(record?.price)} {record?.token?.symbol}
+                    {formatNumber(voucherToken.price, 3, 3)}{" "}
+                    {voucherToken.token.symbol}
                 </Text>
             ),
         },
         {
             title: "Giá niêm yết",
-            dataIndex: "",
-            key: "",
-            render: (_: unknown, record: MarketplaceItemType) => (
+            dataIndex: "salePrice",
+            key: "salePrice",
+            render: (salePrice: number, record: MarketplaceItemType) => (
                 <Text strong>
                     {formatNumber(
                         converPrice(
                             tokenPrices,
-                            record?.salePrice,
-                            record?.token?.symbol
+                            salePrice,
+                            record?.voucherToken?.token?.symbol
                         )
-                    )} VND
+                    )}{" "}
+                    VND
                 </Text>
             ),
         },
@@ -105,18 +99,9 @@ const MarketplaceList = () => {
             title: "Merchant",
             dataIndex: "merchant",
             key: "merchant",
-            render: (value: MarketplaceItemType["merchant"]) => (
-                <Text>{value?.name}</Text>
-            ),
+            render: (value: any) => <Text>{value?.name}</Text>,
         },
-        {
-            title: "Người bán",
-            dataIndex: "seller",
-            key: "seller",
-            render: (value: MarketplaceItemType["seller"]) => (
-                <Text>{value?.email}</Text>
-            ),
-        },
+
         {
             title: "Ngày tạo",
             dataIndex: "createdAt",

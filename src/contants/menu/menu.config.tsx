@@ -112,6 +112,14 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         activeKey: ["7"],
         url: APP_URL.VOUCHER_LIST,
     },
+    {
+        key: "8",
+        label: t("Quản lý Marketplace"),
+        icon: <GoGift size={22} />,
+        role: [ACCOUNT_TYPE.ADMIN_ROOT],
+        activeKey: ["8"],
+        url: APP_URL.MARKETPLACE_LIST,
+    },
 ];
 
 export const LANGUAGE: Record<string, LanguageMenuType> = {

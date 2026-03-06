@@ -9,25 +9,24 @@ export type MarketplaceFilterType = CommonFilterType & {
 
 export interface MarketplaceItemType {
     _id: string;
-    code: string;
+    voucherToken: {
+        _id: string;
+        code: string;
+        token: TokenItemType;
+        chain: ChainItemType;
+        price: number;
+    };
     status: VoucherStatusType;
-    price: number;
     salePrice: number;
-    token: TokenItemType;
-    chain: ChainItemType;
     merchant: {
         _id: string;
         logoUrl: string;
         name: string;
     };
-    seller: {
-        _id: string;
-        email: string;
-    };
+
     voucherTokenId: string;
     createdAt: string;
     updatedAt: string;
-    [property: string]: any;
 }
 
 export interface MarketplaceListType {

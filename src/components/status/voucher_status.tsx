@@ -9,12 +9,12 @@ import { ContainerTag } from "./styled";
 
 const VoucherStatus = ({
     status,
-    variant="text",
-    $width
+    variant = "text",
+    $width,
 }: {
     status: VoucherStatusType | undefined;
     variant?: "button" | "text";
-    $width?: string
+    $width?: string;
 }) => {
     // -------------------------- VAR ---------------------------
     const mappingStatus = {
@@ -32,6 +32,11 @@ const VoucherStatus = ({
             color: "#DA2A2A",
             background: "#DA2A2A1A",
             text: "Hết hạn",
+        },
+        [VOUCHER_STATUS.PENDING_TRANSFER]: {
+            color: "#c2a907",
+            background: "#f3f5c0b4",
+            text: "Chờ chuyển nhượng",
         },
         [VOUCHER_STATUS.TRANSFERRED]: {
             color: "white",
