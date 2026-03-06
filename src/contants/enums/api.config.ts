@@ -42,4 +42,6 @@ export enum API {
     VOUCHER_VERIFY = "/api/v1/vouchers/payment-verification",
     VOUCHER_LIST = "/api/v1/vouchers",
     VOUCHER_LISTING = "/api/v1/marketplaces/listings",
+    // MARKETPLACE
+    MARKETPLACE_ITEMS = "/api/v1/marketplaces/items",
 }

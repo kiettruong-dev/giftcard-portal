@@ -7,3 +7,4 @@ export * from "./merchant";
 export * from "./system";
 export * from "./fee";
 export * from "./voucher";
+export * from "./marketplace";
