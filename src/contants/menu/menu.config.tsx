@@ -5,7 +5,7 @@ import { BiNetworkChart } from "react-icons/bi";
 import { IoWalletOutline } from "react-icons/io5";
 import { LuSettings2, LuUsers } from "react-icons/lu";
 import { GrMoney, GrSystem } from "react-icons/gr";
-import { LiaConnectdevelop } from "react-icons/lia";
+import { LiaConnectdevelop, LiaGiftsSolid } from "react-icons/lia";
 import { AiOutlineAudit } from "react-icons/ai";
 import { ACCOUNT_TYPE, APP_URL } from "..";
 import { GoGift } from "react-icons/go";
@@ -104,13 +104,29 @@ export const items: (t: (key: string) => string) => MenuItemType[] = (t) => [
         activeKey: ["6"],
         url: APP_URL.FEE_LIST,
     },
+
     {
         key: "7",
-        label: t("Quản lý Voucher"),
+        label: t("Voucher"),
         icon: <GoGift size={22} />,
         role: [ACCOUNT_TYPE.ADMIN_ROOT],
         activeKey: ["7"],
-        url: APP_URL.VOUCHER_LIST,
+        children: [
+            {
+                url: APP_URL.VOUCHER_LIST,
+                activeKey: ["7.1"],
+                label: t("Quản lý Voucher"),
+                icon: <GoGift size={22} />,
+                role: [ACCOUNT_TYPE.ADMIN_ROOT],
+            },
+            {
+                url: APP_URL.MARKETPLACE_LIST,
+                activeKey: ["7.2"],
+                label: t("Marketplace"),
+                icon: <LiaGiftsSolid size={22} />,
+                role: [ACCOUNT_TYPE.ADMIN_ROOT],
+            },
+        ],
     },
 ];
 

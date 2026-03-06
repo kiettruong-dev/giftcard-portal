@@ -84,11 +84,23 @@ export const VOUCHER_STATUS = {
     SOLD: "SOLD",
     LISTED: "LISTED",
     TRANSFERRED: "TRANSFERRED",
+    PENDING_TRANSFER: "PENDING_TRANSFER",
     REDEEMED_TOKEN: "REDEEMED_TOKEN",
     REDEEMED_URBOX: "REDEEMED_URBOX",
     CASHED_OUT: "CASHED_OUT",
     ACTIVE: "ACTIVE",
     PENDING_PAYMENT: "PENDING_PAYMENT",
+} as const;
+
+export const MARKETPLACE_STATUS = {
+    ALL: "ALL",
+    ACTIVE: "ACTIVE",
+    INACTIVE: "INACTIVE",
+    SOLD: "SOLD",
+    CANCELLED: "CANCELLED",
+    PENDING_PAYMENT: "PENDING_PAYMENT",
+    PAUSED_BY_MERCHANT: "PAUSED_BY_MERCHANT",
+    PAUSED_BY_SYSTEM: "PAUSED_BY_SYSTEM",
 } as const;
 
 export type AccountType = keyof typeof ACCOUNT_TYPE;
@@ -101,3 +113,4 @@ export type ServiceType = keyof typeof SERVICE;
 export type TokenType = keyof typeof TOKEN;
 export type GroupFeatureType = keyof typeof GROUP_FEATURE;
 export type VoucherStatusType = keyof typeof VOUCHER_STATUS;
+export type MarketplaceStatusType = keyof typeof MARKETPLACE_STATUS;

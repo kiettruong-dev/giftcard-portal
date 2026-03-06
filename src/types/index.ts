@@ -7,3 +7,4 @@ export * from "./user/user.type";
 export * from "./merchant/merchant.type";
 export * from "./system/system.type";
 export * from "./voucher/voucher.type";
+export * from "./marketplace/marketplace.type";

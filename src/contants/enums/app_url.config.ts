@@ -22,4 +22,6 @@ export enum APP_URL {
     FEATURE_LIST = "/admin/feature",
     // VOUCHER
     VOUCHER_LIST = "/admin/voucher",
+    // MARKETPLACE
+    MARKETPLACE_LIST = "/admin/marketplace",
 }
